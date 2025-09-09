@@ -1,0 +1,6 @@
+dataset_name: sms_spam_collection
+expected_actions:
+  - "drop_column::Unnamed: 2"
+  - "drop_column::Unnamed: 3"
+  - "drop_column::Unnamed: 4"
+  - encode_binary::category

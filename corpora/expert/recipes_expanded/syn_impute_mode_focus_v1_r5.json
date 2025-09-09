@@ -1,0 +1,62 @@
+{
+  "dataset_id": "syn_impute_mode_focus_v1_r5",
+  "row_count": 900,
+  "seed": 5100,
+  "generators": [
+    {
+      "type": "numeric",
+      "n": 2,
+      "distribution": "uniform"
+    },
+    {
+      "type": "categorical",
+      "name": "cat_a",
+      "k": 5,
+      "probs": [
+        0.4,
+        0.25,
+        0.15,
+        0.1,
+        0.1
+      ]
+    },
+    {
+      "type": "categorical",
+      "name": "cat_b",
+      "k": 4
+    },
+    {
+      "type": "categorical",
+      "name": "cat_c",
+      "k": 3
+    },
+    {
+      "type": "missing_block",
+      "column": "cat_a",
+      "missing_frac": 0.35
+    },
+    {
+      "type": "missing_block",
+      "column": "cat_b",
+      "missing_frac": 0.3
+    },
+    {
+      "type": "missing_block",
+      "column": "cat_c",
+      "missing_frac": 0.25
+    }
+  ],
+  "expected_rules": {
+    "impute_mode": [
+      "cat_a",
+      "cat_b",
+      "cat_c"
+    ],
+    "encode_one_hot": [
+      "cat_a",
+      "cat_b",
+      "cat_c"
+    ]
+  },
+  "notes": "Categorical heavy missing -> impute_mode + one-hot."
+}

@@ -1,0 +1,8 @@
+dataset_name: syn_idlike_and_encode_v1_r5
+expected_actions:
+- drop_column::customer_id
+- encode_one_hot::segment
+provenance:
+  recipe_file: corpora\expert\recipes_expanded\syn_idlike_and_encode_v1_r5.json
+  recipe_hash: 7d7a793afdcc7ecd15b3722a8514822648d0196c06787ef4815fec2850f5a547
+  generator: derive_ground_truth_v1

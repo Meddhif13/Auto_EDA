@@ -1,0 +1,44 @@
+{
+  "dataset_id": "syn_idlike_and_encode_v1_r6",
+  "row_count": 1200,
+  "seed": 6102,
+  "generators": [
+    {
+      "type": "id_column",
+      "name": "customer_id"
+    },
+    {
+      "type": "numeric",
+      "n": 2,
+      "distribution": "uniform"
+    },
+    {
+      "type": "categorical",
+      "name": "segment",
+      "k": 6,
+      "probs": [
+        0.2,
+        0.2,
+        0.15,
+        0.15,
+        0.15,
+        0.15
+      ]
+    },
+    {
+      "type": "high_cardinality",
+      "name": "sku_code",
+      "unique": 900
+    }
+  ],
+  "expected_rules": {
+    "id_like": [
+      "customer_id"
+    ],
+    "encode_one_hot": [
+      "segment"
+    ],
+    "encode_binary": []
+  },
+  "notes": "ID-like drop + encoding on segment; high-card tests encode discipline."
+}

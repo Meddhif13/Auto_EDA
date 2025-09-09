@@ -1,0 +1,58 @@
+{
+  "action_count": 7,
+  "actions": [
+    "drop_column::num_0",
+    "drop_column::const_flag",
+    "yeo_johnson_transform::num_1",
+    "remove_outliers::num_1",
+    "remove_outliers::num_2",
+    "scale_robust::num_1",
+    "scale_standard::num_2"
+  ],
+  "actions_hash": "c9c3d86d6e9349d5d2764adb31e9448ac28ad0ff85a552dddbe775004227c594",
+  "created": "2025-09-08T19:12:09Z",
+  "dataset_id": "syn_missing_skew_v1",
+  "ground_truth_actions": 4,
+  "ground_truth_yaml": "ground_truth_templates\\generated\\syn_missing_skew_v1.yaml",
+  "provenance": "rule_engine_auto_capture_v1",
+  "session_id": "syn_missing_skew_v1_auto_v1",
+  "tags": [
+    "synthetic",
+    "auto_generated"
+  ],
+  "validation": {
+    "classification": "core_unexpected",
+    "len_expected": 4,
+    "len_observed": 7,
+    "missing": [
+      "impute_missing::num_0",
+      "log_transform::num_1",
+      "add_indicator::num_0_missing"
+    ],
+    "missing_core": [
+      "impute_missing::num_0",
+      "log_transform::num_1",
+      "add_indicator::num_0_missing"
+    ],
+    "order_match": false,
+    "unexpected": [
+      "drop_column::num_0",
+      "yeo_johnson_transform::num_1",
+      "remove_outliers::num_1",
+      "remove_outliers::num_2",
+      "scale_robust::num_1",
+      "scale_standard::num_2"
+    ],
+    "unexpected_benign": [
+      "scale_robust::num_1",
+      "scale_standard::num_2"
+    ],
+    "unexpected_core": [
+      "drop_column::num_0",
+      "yeo_johnson_transform::num_1",
+      "remove_outliers::num_1",
+      "remove_outliers::num_2"
+    ]
+  },
+  "version": "auto_v1"
+}

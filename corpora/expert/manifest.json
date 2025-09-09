@@ -1,0 +1,535 @@
+{
+  "commit_sha": "UNKNOWN_GIT",
+  "generated": "2025-09-08T20:25:15Z",
+  "notes": "Manifest lists curated expert sessions aligned with Milestone 4.5 ground truth.",
+  "sessions": [
+    {
+      "action_count": 23,
+      "actions_file": "corpora/expert/sessions/titanic_v1.actions.json",
+      "actions_hash": "dab361c5cf6e1e4592d136e000a40008780e46d18e4641209c60373c3ad84680",
+      "dataset_id": "titanic",
+      "provenance": "human_curation_from_ground_truth_v1",
+      "session_id": "titanic_v1",
+      "tags": [
+        "baseline",
+        "expert",
+        "m4.5"
+      ],
+      "yaml_action_count": 23,
+      "yaml_hash": "ef873c44d32c7eff9f88ed39c27b1e22888df455eb4a50713201804948a128a0",
+      "yaml_ref": "ground_truth_templates/real/titanic.yaml"
+    },
+    {
+      "action_count": 24,
+      "actions_file": "corpora/expert/sessions/telco_v1.actions.json",
+      "actions_hash": "dc9f2d1aa75ad06b5a2d7dbed2b38ac4e09575955ac002f0e783266f36348469",
+      "dataset_id": "telco",
+      "provenance": "human_curation_from_ground_truth_v1",
+      "session_id": "telco_v1",
+      "tags": [
+        "baseline",
+        "expert",
+        "m4.5"
+      ],
+      "yaml_action_count": 24,
+      "yaml_hash": "dc9f2d1aa75ad06b5a2d7dbed2b38ac4e09575955ac002f0e783266f36348469",
+      "yaml_ref": "ground_truth_templates/real/telco.yaml"
+    },
+    {
+      "action_count": 26,
+      "actions_file": "corpora\\expert\\sessions\\syn_boost_yj_robust_indicator_v1_auto_v1.actions.json",
+      "actions_hash": "e38a90de9b58641bbd0b2e4f52c044fc0e5509e76d187048c7b98c711efa129b",
+      "dataset_id": "syn_boost_yj_robust_indicator_v1",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_boost_yj_robust_indicator_v1_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 15,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_boost_yj_robust_indicator_v1.yaml"
+    },
+    {
+      "action_count": 26,
+      "actions_file": "corpora\\expert\\sessions\\syn_boost_yj_robust_indicator_v1_r1_auto_v1.actions.json",
+      "actions_hash": "3c0e1ba8995595a0493cfd816b2a1ff44cc496cc71316c81ad934a98c5d1baca",
+      "dataset_id": "syn_boost_yj_robust_indicator_v1_r1",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_boost_yj_robust_indicator_v1_r1_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 15,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_boost_yj_robust_indicator_v1_r1.yaml"
+    },
+    {
+      "action_count": 27,
+      "actions_file": "corpora\\expert\\sessions\\syn_boost_yj_robust_indicator_v1_r2_auto_v1.actions.json",
+      "actions_hash": "c13f4af1effd2511f12bd9095ce1f4759ff42a647fec236dfef635b21822040e",
+      "dataset_id": "syn_boost_yj_robust_indicator_v1_r2",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_boost_yj_robust_indicator_v1_r2_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 15,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_boost_yj_robust_indicator_v1_r2.yaml"
+    },
+    {
+      "action_count": 26,
+      "actions_file": "corpora\\expert\\sessions\\syn_boost_yj_robust_indicator_v1_r3_auto_v1.actions.json",
+      "actions_hash": "3c0e1ba8995595a0493cfd816b2a1ff44cc496cc71316c81ad934a98c5d1baca",
+      "dataset_id": "syn_boost_yj_robust_indicator_v1_r3",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_boost_yj_robust_indicator_v1_r3_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 15,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_boost_yj_robust_indicator_v1_r3.yaml"
+    },
+    {
+      "action_count": 26,
+      "actions_file": "corpora\\expert\\sessions\\syn_boost_yj_robust_indicator_v1_r4_auto_v1.actions.json",
+      "actions_hash": "0f54f82dd5c8717700d6d83d5301be1e85c91130278c0a6c2ff5e78806385db6",
+      "dataset_id": "syn_boost_yj_robust_indicator_v1_r4",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_boost_yj_robust_indicator_v1_r4_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 15,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_boost_yj_robust_indicator_v1_r4.yaml"
+    },
+    {
+      "action_count": 27,
+      "actions_file": "corpora\\expert\\sessions\\syn_boost_yj_robust_indicator_v1_r5_auto_v1.actions.json",
+      "actions_hash": "c13f4af1effd2511f12bd9095ce1f4759ff42a647fec236dfef635b21822040e",
+      "dataset_id": "syn_boost_yj_robust_indicator_v1_r5",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_boost_yj_robust_indicator_v1_r5_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 15,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_boost_yj_robust_indicator_v1_r5.yaml"
+    },
+    {
+      "action_count": 26,
+      "actions_file": "corpora\\expert\\sessions\\syn_boost_yj_robust_indicator_v1_r6_auto_v1.actions.json",
+      "actions_hash": "e38a90de9b58641bbd0b2e4f52c044fc0e5509e76d187048c7b98c711efa129b",
+      "dataset_id": "syn_boost_yj_robust_indicator_v1_r6",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_boost_yj_robust_indicator_v1_r6_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 15,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_boost_yj_robust_indicator_v1_r6.yaml"
+    },
+    {
+      "action_count": 6,
+      "actions_file": "corpora\\expert\\sessions\\syn_categorical_mix_scaling_v1_auto_v1.actions.json",
+      "actions_hash": "5fcbc6eeb436a396452d0ae05a2e4b28cb425709e4c3767766d4a7ee071df484",
+      "dataset_id": "syn_categorical_mix_scaling_v1",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_categorical_mix_scaling_v1_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 8,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_categorical_mix_scaling_v1.yaml"
+    },
+    {
+      "action_count": 21,
+      "actions_file": "corpora\\expert\\sessions\\syn_highcard_id_corr_v1_auto_v1.actions.json",
+      "actions_hash": "732db6623f716d9057aa070a72ef44914a9240d6ecb46e65385ce8372586a252",
+      "dataset_id": "syn_highcard_id_corr_v1",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_highcard_id_corr_v1_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 10,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_highcard_id_corr_v1.yaml"
+    },
+    {
+      "action_count": 6,
+      "actions_file": "corpora\\expert\\sessions\\syn_idlike_and_encode_v1_auto_v1.actions.json",
+      "actions_hash": "6af785046e81e981b636db66e45bb09a749dc92746b6f71b8a73eb6142aac728",
+      "dataset_id": "syn_idlike_and_encode_v1",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_idlike_and_encode_v1_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 2,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_idlike_and_encode_v1.yaml"
+    },
+    {
+      "action_count": 6,
+      "actions_file": "corpora\\expert\\sessions\\syn_idlike_and_encode_v1_r1_auto_v1.actions.json",
+      "actions_hash": "6af785046e81e981b636db66e45bb09a749dc92746b6f71b8a73eb6142aac728",
+      "dataset_id": "syn_idlike_and_encode_v1_r1",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_idlike_and_encode_v1_r1_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 2,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_idlike_and_encode_v1_r1.yaml"
+    },
+    {
+      "action_count": 6,
+      "actions_file": "corpora\\expert\\sessions\\syn_idlike_and_encode_v1_r2_auto_v1.actions.json",
+      "actions_hash": "6af785046e81e981b636db66e45bb09a749dc92746b6f71b8a73eb6142aac728",
+      "dataset_id": "syn_idlike_and_encode_v1_r2",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_idlike_and_encode_v1_r2_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 2,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_idlike_and_encode_v1_r2.yaml"
+    },
+    {
+      "action_count": 6,
+      "actions_file": "corpora\\expert\\sessions\\syn_idlike_and_encode_v1_r3_auto_v1.actions.json",
+      "actions_hash": "6af785046e81e981b636db66e45bb09a749dc92746b6f71b8a73eb6142aac728",
+      "dataset_id": "syn_idlike_and_encode_v1_r3",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_idlike_and_encode_v1_r3_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 2,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_idlike_and_encode_v1_r3.yaml"
+    },
+    {
+      "action_count": 6,
+      "actions_file": "corpora\\expert\\sessions\\syn_idlike_and_encode_v1_r4_auto_v1.actions.json",
+      "actions_hash": "6af785046e81e981b636db66e45bb09a749dc92746b6f71b8a73eb6142aac728",
+      "dataset_id": "syn_idlike_and_encode_v1_r4",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_idlike_and_encode_v1_r4_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 2,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_idlike_and_encode_v1_r4.yaml"
+    },
+    {
+      "action_count": 6,
+      "actions_file": "corpora\\expert\\sessions\\syn_idlike_and_encode_v1_r5_auto_v1.actions.json",
+      "actions_hash": "6af785046e81e981b636db66e45bb09a749dc92746b6f71b8a73eb6142aac728",
+      "dataset_id": "syn_idlike_and_encode_v1_r5",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_idlike_and_encode_v1_r5_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 2,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_idlike_and_encode_v1_r5.yaml"
+    },
+    {
+      "action_count": 6,
+      "actions_file": "corpora\\expert\\sessions\\syn_idlike_and_encode_v1_r6_auto_v1.actions.json",
+      "actions_hash": "6af785046e81e981b636db66e45bb09a749dc92746b6f71b8a73eb6142aac728",
+      "dataset_id": "syn_idlike_and_encode_v1_r6",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_idlike_and_encode_v1_r6_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 2,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_idlike_and_encode_v1_r6.yaml"
+    },
+    {
+      "action_count": 11,
+      "actions_file": "corpora\\expert\\sessions\\syn_impute_mode_focus_v1_auto_v1.actions.json",
+      "actions_hash": "8ed75b3d63275999cee2c2cbd66c007dad76308c89a660b4e7928a44686fb010",
+      "dataset_id": "syn_impute_mode_focus_v1",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_impute_mode_focus_v1_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 6,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_impute_mode_focus_v1.yaml"
+    },
+    {
+      "action_count": 11,
+      "actions_file": "corpora\\expert\\sessions\\syn_impute_mode_focus_v1_r1_auto_v1.actions.json",
+      "actions_hash": "8ed75b3d63275999cee2c2cbd66c007dad76308c89a660b4e7928a44686fb010",
+      "dataset_id": "syn_impute_mode_focus_v1_r1",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_impute_mode_focus_v1_r1_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 6,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_impute_mode_focus_v1_r1.yaml"
+    },
+    {
+      "action_count": 11,
+      "actions_file": "corpora\\expert\\sessions\\syn_impute_mode_focus_v1_r2_auto_v1.actions.json",
+      "actions_hash": "8ed75b3d63275999cee2c2cbd66c007dad76308c89a660b4e7928a44686fb010",
+      "dataset_id": "syn_impute_mode_focus_v1_r2",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_impute_mode_focus_v1_r2_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 6,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_impute_mode_focus_v1_r2.yaml"
+    },
+    {
+      "action_count": 11,
+      "actions_file": "corpora\\expert\\sessions\\syn_impute_mode_focus_v1_r3_auto_v1.actions.json",
+      "actions_hash": "8ed75b3d63275999cee2c2cbd66c007dad76308c89a660b4e7928a44686fb010",
+      "dataset_id": "syn_impute_mode_focus_v1_r3",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_impute_mode_focus_v1_r3_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 6,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_impute_mode_focus_v1_r3.yaml"
+    },
+    {
+      "action_count": 11,
+      "actions_file": "corpora\\expert\\sessions\\syn_impute_mode_focus_v1_r4_auto_v1.actions.json",
+      "actions_hash": "8ed75b3d63275999cee2c2cbd66c007dad76308c89a660b4e7928a44686fb010",
+      "dataset_id": "syn_impute_mode_focus_v1_r4",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_impute_mode_focus_v1_r4_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 6,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_impute_mode_focus_v1_r4.yaml"
+    },
+    {
+      "action_count": 11,
+      "actions_file": "corpora\\expert\\sessions\\syn_impute_mode_focus_v1_r5_auto_v1.actions.json",
+      "actions_hash": "8ed75b3d63275999cee2c2cbd66c007dad76308c89a660b4e7928a44686fb010",
+      "dataset_id": "syn_impute_mode_focus_v1_r5",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_impute_mode_focus_v1_r5_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 6,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_impute_mode_focus_v1_r5.yaml"
+    },
+    {
+      "action_count": 11,
+      "actions_file": "corpora\\expert\\sessions\\syn_impute_mode_focus_v1_r6_auto_v1.actions.json",
+      "actions_hash": "8ed75b3d63275999cee2c2cbd66c007dad76308c89a660b4e7928a44686fb010",
+      "dataset_id": "syn_impute_mode_focus_v1_r6",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_impute_mode_focus_v1_r6_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 6,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_impute_mode_focus_v1_r6.yaml"
+    },
+    {
+      "action_count": 7,
+      "actions_file": "corpora\\expert\\sessions\\syn_missing_skew_v1_auto_v1.actions.json",
+      "actions_hash": "c9c3d86d6e9349d5d2764adb31e9448ac28ad0ff85a552dddbe775004227c594",
+      "dataset_id": "syn_missing_skew_v1",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_missing_skew_v1_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 4,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_missing_skew_v1.yaml"
+    },
+    {
+      "action_count": 26,
+      "actions_file": "corpora\\expert\\sessions\\syn_mixed_full_suite_v1_auto_v1.actions.json",
+      "actions_hash": "106609df10d8580c15dcf2bf86e8231fac0f17234ff7e1af389a9ef058124cd4",
+      "dataset_id": "syn_mixed_full_suite_v1",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_mixed_full_suite_v1_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 14,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_mixed_full_suite_v1.yaml"
+    },
+    {
+      "action_count": 8,
+      "actions_file": "corpora\\expert\\sessions\\syn_skew_yj_robust_scale_v1_auto_v1.actions.json",
+      "actions_hash": "4dddca5bc7089aa0e8eaecaaefa8073604ba0438faf501d80d7a03112628fbed",
+      "dataset_id": "syn_skew_yj_robust_scale_v1",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_skew_yj_robust_scale_v1_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 3,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_skew_yj_robust_scale_v1.yaml"
+    },
+    {
+      "action_count": 9,
+      "actions_file": "corpora\\expert\\sessions\\syn_skew_yj_robust_scale_v1_r1_auto_v1.actions.json",
+      "actions_hash": "0f7c976cd42e84caef51f618d7fb59bdd80c5375b188648de5d075f0649261d9",
+      "dataset_id": "syn_skew_yj_robust_scale_v1_r1",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_skew_yj_robust_scale_v1_r1_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 3,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_skew_yj_robust_scale_v1_r1.yaml"
+    },
+    {
+      "action_count": 9,
+      "actions_file": "corpora\\expert\\sessions\\syn_skew_yj_robust_scale_v1_r2_auto_v1.actions.json",
+      "actions_hash": "0f7c976cd42e84caef51f618d7fb59bdd80c5375b188648de5d075f0649261d9",
+      "dataset_id": "syn_skew_yj_robust_scale_v1_r2",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_skew_yj_robust_scale_v1_r2_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 3,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_skew_yj_robust_scale_v1_r2.yaml"
+    },
+    {
+      "action_count": 9,
+      "actions_file": "corpora\\expert\\sessions\\syn_skew_yj_robust_scale_v1_r3_auto_v1.actions.json",
+      "actions_hash": "0f7c976cd42e84caef51f618d7fb59bdd80c5375b188648de5d075f0649261d9",
+      "dataset_id": "syn_skew_yj_robust_scale_v1_r3",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_skew_yj_robust_scale_v1_r3_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 3,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_skew_yj_robust_scale_v1_r3.yaml"
+    },
+    {
+      "action_count": 9,
+      "actions_file": "corpora\\expert\\sessions\\syn_skew_yj_robust_scale_v1_r4_auto_v1.actions.json",
+      "actions_hash": "0f7c976cd42e84caef51f618d7fb59bdd80c5375b188648de5d075f0649261d9",
+      "dataset_id": "syn_skew_yj_robust_scale_v1_r4",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_skew_yj_robust_scale_v1_r4_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 3,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_skew_yj_robust_scale_v1_r4.yaml"
+    },
+    {
+      "action_count": 9,
+      "actions_file": "corpora\\expert\\sessions\\syn_skew_yj_robust_scale_v1_r5_auto_v1.actions.json",
+      "actions_hash": "0f7c976cd42e84caef51f618d7fb59bdd80c5375b188648de5d075f0649261d9",
+      "dataset_id": "syn_skew_yj_robust_scale_v1_r5",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_skew_yj_robust_scale_v1_r5_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 3,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_skew_yj_robust_scale_v1_r5.yaml"
+    },
+    {
+      "action_count": 9,
+      "actions_file": "corpora\\expert\\sessions\\syn_skew_yj_robust_scale_v1_r6_auto_v1.actions.json",
+      "actions_hash": "0f7c976cd42e84caef51f618d7fb59bdd80c5375b188648de5d075f0649261d9",
+      "dataset_id": "syn_skew_yj_robust_scale_v1_r6",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_skew_yj_robust_scale_v1_r6_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 3,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_skew_yj_robust_scale_v1_r6.yaml"
+    },
+    {
+      "action_count": 136,
+      "actions_file": "corpora\\expert\\sessions\\syn_wide_numeric_redundancy_v1_auto_v1.actions.json",
+      "actions_hash": "12ab1feff12b357ad1db864786ada9e968812c8386fa6f2700a4bc157531bbc3",
+      "dataset_id": "syn_wide_numeric_redundancy_v1",
+      "provenance": "rule_engine_auto_capture_v1",
+      "session_id": "syn_wide_numeric_redundancy_v1_auto_v1",
+      "tags": [
+        "synthetic",
+        "auto_generated"
+      ],
+      "validation_status": "core_unexpected",
+      "yaml_action_count": 10,
+      "yaml_ref": "ground_truth_templates\\generated\\syn_wide_numeric_redundancy_v1.yaml"
+    }
+  ],
+  "version": 1
+}

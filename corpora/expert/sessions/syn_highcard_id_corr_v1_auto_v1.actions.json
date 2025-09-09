@@ -1,0 +1,92 @@
+{
+  "action_count": 21,
+  "actions": [
+    "drop_column::row_id",
+    "drop_column::num_0",
+    "yeo_johnson_transform::num_1",
+    "remove_outliers::num_1",
+    "remove_outliers::num_2",
+    "remove_outliers::clusterA_0",
+    "remove_outliers::clusterA_1",
+    "remove_outliers::clusterA_2",
+    "remove_outliers::clusterA_3",
+    "remove_outliers::clusterA_4",
+    "scale_robust::num_1",
+    "scale_robust::num_2",
+    "scale_standard::clusterA_0",
+    "scale_standard::clusterA_1",
+    "scale_standard::clusterA_2",
+    "scale_standard::clusterA_3",
+    "scale_standard::clusterA_4",
+    "drop_column::clusterA_1",
+    "drop_column::clusterA_3",
+    "drop_column::clusterA_4",
+    "drop_column::clusterA_2"
+  ],
+  "actions_hash": "732db6623f716d9057aa070a72ef44914a9240d6ecb46e65385ce8372586a252",
+  "created": "2025-09-08T19:12:08Z",
+  "dataset_id": "syn_highcard_id_corr_v1",
+  "ground_truth_actions": 10,
+  "ground_truth_yaml": "ground_truth_templates\\generated\\syn_highcard_id_corr_v1.yaml",
+  "provenance": "rule_engine_auto_capture_v1",
+  "session_id": "syn_highcard_id_corr_v1_auto_v1",
+  "tags": [
+    "synthetic",
+    "auto_generated"
+  ],
+  "validation": {
+    "classification": "core_unexpected",
+    "len_expected": 10,
+    "len_observed": 21,
+    "missing": [
+      "impute_missing::num_0",
+      "add_indicator::num_0_missing",
+      "log_transform::num_1",
+      "drop_column::user_token"
+    ],
+    "missing_core": [
+      "impute_missing::num_0",
+      "add_indicator::num_0_missing",
+      "log_transform::num_1",
+      "drop_column::user_token"
+    ],
+    "order_match": false,
+    "unexpected": [
+      "drop_column::num_0",
+      "yeo_johnson_transform::num_1",
+      "remove_outliers::num_1",
+      "remove_outliers::clusterA_0",
+      "remove_outliers::clusterA_1",
+      "remove_outliers::clusterA_2",
+      "remove_outliers::clusterA_3",
+      "remove_outliers::clusterA_4",
+      "scale_robust::num_1",
+      "scale_robust::num_2",
+      "scale_standard::clusterA_0",
+      "scale_standard::clusterA_1",
+      "scale_standard::clusterA_2",
+      "scale_standard::clusterA_3",
+      "scale_standard::clusterA_4"
+    ],
+    "unexpected_benign": [
+      "scale_robust::num_1",
+      "scale_robust::num_2",
+      "scale_standard::clusterA_0",
+      "scale_standard::clusterA_1",
+      "scale_standard::clusterA_2",
+      "scale_standard::clusterA_3",
+      "scale_standard::clusterA_4"
+    ],
+    "unexpected_core": [
+      "drop_column::num_0",
+      "yeo_johnson_transform::num_1",
+      "remove_outliers::num_1",
+      "remove_outliers::clusterA_0",
+      "remove_outliers::clusterA_1",
+      "remove_outliers::clusterA_2",
+      "remove_outliers::clusterA_3",
+      "remove_outliers::clusterA_4"
+    ]
+  },
+  "version": "auto_v1"
+}

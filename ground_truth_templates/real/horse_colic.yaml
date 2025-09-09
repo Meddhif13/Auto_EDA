@@ -1,0 +1,51 @@
+dataset_name: horse_colic
+expected_actions:
+  # Drops first
+  - drop_column::lesion_1
+  - drop_column::lesion_2
+  - drop_column::lesion_3
+  - drop_column::hospital_number
+  - drop_column::nasogastric_reflux_ph
+  - drop_column::nasogastric_tube
+  # Numeric imputations (session order)
+  - impute_missing::rectal_temp
+  - impute_missing::pulse
+  - impute_missing::respiratory_rate
+  - impute_missing::packed_cell_volume
+  - impute_missing::total_protein
+  - impute_missing::abdomo_protein
+  # Categorical mode imputations (session order)
+  - impute_mode::temp_of_extremities
+  - impute_mode::peripheral_pulse
+  - impute_mode::mucous_membrane
+  - impute_mode::capillary_refill_time
+  - impute_mode::pain
+  - impute_mode::peristalsis
+  - impute_mode::abdominal_distention
+  - impute_mode::nasogastric_reflux
+  - impute_mode::rectal_exam_feces
+  - impute_mode::abdomen
+  - impute_mode::abdomo_appearance
+  # Encoding (session order)
+  - encode_one_hot::surgery
+  - encode_one_hot::age
+  - encode_one_hot::temp_of_extremities
+  - encode_one_hot::peripheral_pulse
+  - encode_one_hot::mucous_membrane
+  - encode_one_hot::capillary_refill_time
+  - encode_one_hot::pain
+  - encode_one_hot::peristalsis
+  - encode_one_hot::abdominal_distention
+  - encode_one_hot::nasogastric_reflux
+  - encode_one_hot::rectal_exam_feces
+  - encode_one_hot::abdomen
+  - encode_one_hot::abdomo_appearance
+  - encode_one_hot::surgical_lesion
+  - encode_one_hot::cp_data
+  # Scaling (session order)
+  - scale_standard::rectal_temp
+  - scale_standard::pulse
+  - scale_standard::respiratory_rate
+  - scale_standard::packed_cell_volume
+  - scale_standard::total_protein
+  - scale_standard::abdomo_protein

@@ -1,0 +1,18 @@
+{
+  "dataset_id": "syn_missing_skew_v1",
+  "row_count": 500,
+  "seed": 42,
+  "generators": [
+    {"type": "numeric", "n": 3, "distribution": "normal"},
+    {"type": "missing_block", "column": "num_0", "missing_frac": 0.45},
+    {"type": "skew", "column": "num_1", "skew_type": "lognormal", "sigma": 1.2},
+    {"type": "constant", "column": "const_flag"}
+  ],
+  "expected_rules": {
+    "drop": ["const_flag"],
+    "impute": ["num_0"],
+    "skew_transform": ["num_1"],
+    "indicator": ["num_0"]
+  },
+  "notes": "Prototype recipe blending missingness, skew, and constant column to show rule coverage."
+}

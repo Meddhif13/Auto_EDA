@@ -1,0 +1,48 @@
+{
+  "session_id": "telco_v1",
+  "dataset_id": "telco",
+  "version": "v1",
+  "created": "2025-09-02T00:00:00Z",
+  "actions": [
+    "drop_column::customerID",
+    "log_transform::SeniorCitizen",
+    "remove_outliers::SeniorCitizen",
+    "remove_outliers::tenure",
+    "remove_outliers::MonthlyCharges",
+    "encode_one_hot::gender",
+    "encode_one_hot::Partner",
+    "encode_one_hot::Dependents",
+    "encode_one_hot::PhoneService",
+    "encode_one_hot::MultipleLines",
+    "encode_one_hot::InternetService",
+    "encode_one_hot::OnlineSecurity",
+    "encode_one_hot::OnlineBackup",
+    "encode_one_hot::DeviceProtection",
+    "encode_one_hot::TechSupport",
+    "encode_one_hot::StreamingTV",
+    "encode_one_hot::StreamingMovies",
+    "encode_one_hot::Contract",
+    "encode_one_hot::PaperlessBilling",
+    "encode_one_hot::PaymentMethod",
+    "encode_one_hot::Churn",
+    "scale_standard::SeniorCitizen",
+    "scale_standard::tenure",
+    "scale_standard::MonthlyCharges"
+  ],
+  "notes": "Actions mirror the ground truth: drop the ID, apply transformation and outlier removal, encode all categorical variables, then scale the numeric features.",
+  "yaml_hash_ref": "dc9f2d1aa75ad06b5a2d7dbed2b38ac4e09575955ac002f0e783266f36348469",
+  "ground_truth_count": 24,
+  "session_action_count": 24,
+  "checksum_strategy": "sha256(join(actions,'\\n'))",
+  "tags": [
+    "baseline",
+    "expert",
+    "m4.5"
+  ],
+  "provenance": "human_curation_from_ground_truth_v1",
+  "constraints": {
+    "no_extra_actions": true,
+    "action_vocab_restricted": true,
+    "ordering_rule_version": "1.0"
+  }
+}

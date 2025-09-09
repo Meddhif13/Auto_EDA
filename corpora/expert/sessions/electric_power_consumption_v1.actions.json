@@ -1,0 +1,40 @@
+{
+  "session_id": "electric_power_consumption_v1",
+  "dataset_id": "electric_power_consumption",
+  "version": "v1",
+  "created": "2025-09-02T00:00:00Z",
+  "actions": [
+    "drop_column::Date",
+    "drop_column::Time",
+    "impute_missing::Global_active_power",
+    "impute_missing::Global_reactive_power",
+    "impute_missing::Voltage",
+    "impute_missing::Global_intensity",
+    "impute_missing::Sub_metering_1",
+    "impute_missing::Sub_metering_2",
+    "impute_missing::Sub_metering_3",
+    "scale_robust::Global_active_power",
+    "scale_robust::Global_reactive_power",
+    "scale_robust::Voltage",
+    "scale_robust::Global_intensity",
+    "scale_robust::Sub_metering_1",
+    "scale_robust::Sub_metering_2",
+    "scale_robust::Sub_metering_3"
+  ],
+  "notes": "Dropped date and time fields as identifiers, imputed missing values for all numeric power consumption variables, and applied robust scaling to handle potential outliers in each numerical feature.",
+  "yaml_hash_ref": "ae7628983746f68255a11114a674e4e0ef9a5a90bdcce231eab2902447911766",
+  "ground_truth_count": 16,
+  "session_action_count": 16,
+  "checksum_strategy": "sha256(join(actions,'\\n'))",
+  "tags": [
+    "baseline",
+    "expert",
+    "m4.5"
+  ],
+  "provenance": "human_curation_from_ground_truth_v1",
+  "constraints": {
+    "no_extra_actions": true,
+    "action_vocab_restricted": true,
+    "ordering_rule_version": "1.0"
+  }
+}

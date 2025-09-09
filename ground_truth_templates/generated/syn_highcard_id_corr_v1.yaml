@@ -1,0 +1,16 @@
+dataset_name: syn_highcard_id_corr_v1
+expected_actions:
+- impute_missing::num_0
+- add_indicator::num_0_missing
+- log_transform::num_1
+- remove_outliers::num_2
+- drop_column::row_id
+- drop_column::user_token
+- drop_column::clusterA_1
+- drop_column::clusterA_2
+- drop_column::clusterA_3
+- drop_column::clusterA_4
+provenance:
+  recipe_file: corpora\expert\recipes\high_cardinality_id_corr.json
+  recipe_hash: 335156b4490f93a4e965df87c3c7fe235e6fa3b505dc65aa0640ba2293e4e944
+  generator: derive_ground_truth_v1

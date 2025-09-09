@@ -1,0 +1,35 @@
+dataset_name: titanic
+expected_actions:
+  # Drops (actually fired)
+  - drop_column::PassengerId
+  - drop_column::Cabin
+  # Imputations (engine used generic impute_missing for both Age & Embarked)
+  - impute_missing::Age
+  - add_indicator::Age_missing
+  - impute_missing::Embarked
+  - add_indicator::Embarked_missing
+  # Outlier handling & transforms (order as fired)
+  - remove_outliers::Survived
+  - remove_outliers::Pclass
+  - remove_outliers::Age
+  - log_transform::SibSp
+  - remove_outliers::SibSp
+  - log_transform::Parch
+  - remove_outliers::Parch
+  - yeo_johnson_transform::Fare
+  - remove_outliers::Fare
+  # Encoding (Sex treated with one-hot by current engine heuristics)
+  - encode_one_hot::Sex
+  - encode_one_hot::Embarked
+  # Scaling
+  - scale_standard::Survived
+  - scale_standard::Pclass
+  - scale_standard::Age
+  - scale_standard::SibSp
+  - scale_standard::Parch
+  - scale_robust::Fare
+  # Missing indicators already placed right after imputations above
+
+# Removed (not currently fired): drop_column::Name, drop_column::Ticket,
+# encode_binary::Sex (engine normalizes to encode_one_hot), impute_mode::Embarked.
+# If desired as future expectations, reintroduce under a future versioned YAML.

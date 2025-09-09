@@ -1,0 +1,137 @@
+# EDA Rules Configuration
+# This file defines the rules for exploratory data analysis (EDA) in a data processing pipeline.
+version: "1.6.0"  # Bumped for Milestone 4 (advanced calibration strategies)
+
+missing_threshold: 0.30      # Drop columns with >30% missing values
+skew_threshold: 1.0         # Log-transform if |skew| > 1.0
+iqr_multiplier: 1.5         # Outlier removal via IQR * 1.5
+correlation_threshold: 0.95 # Drop one of any two cols with corr > 0.95
+
+# Advanced calibration (Milestone 4) – strategy-based adaptive nudging.
+calibration:
+  enabled: true
+  max_total_drift: 0.25  # absolute drift cap per threshold (±25%)
+  strategies:
+    - name: size
+    - name: sparsity
+    - name: skew_profile
+    - name: cardinality
+  strategy_params:
+    size:
+      small_upper: 200
+      large_lower: 50000
+      small_missing_mult: 0.85
+      large_missing_mult: 1.15
+      small_skew_mult: 1.05
+      large_skew_mult: 0.85
+      small_corr_mult: 1.05
+      large_corr_mult: 0.90
+    sparsity:
+      high_missing_cut: 0.2
+      high_global_ratio: 0.5
+      low_global_ratio: 0.1
+      high_missing_threshold_mult: 1.10
+      low_missing_threshold_mult: 0.95
+    skew_profile:
+      high_skew_median: 1.0
+      low_skew_median: 0.3
+      high_skew_mult: 0.90
+      low_skew_mult: 1.05
+    cardinality:
+      high_low_card_ratio: 0.7
+      low_low_card_ratio: 0.2
+      increase_mult: 1.2
+      decrease_mult: 0.9
+      clamp_min: 5
+      clamp_max: 30
+
+# Encode categorical columns with low cardinality
+max_categorical_cardinality: 10
+
+# Heuristics for semantic type inference
+categorical_ratio_threshold: 0.05
+max_ordinal_unique: 10
+
+# Robust scaling and transforms
+robust_scale_outlier_threshold: 3.0
+kurtosis_threshold: 3.0
+
+# Standard scale numeric columns when enabled
+scale_numeric: true
+
+# Adaptive threshold controller settings (Milestone 1)
+# These define bounded, smoothed adjustments driven by user feedback.
+adaptive_thresholds:
+  missing_threshold:
+    min: 0.15
+    max: 0.60
+    alpha: 0.20        # learning rate for multiplicative update
+    ema_beta: 0.60     # smoothing factor for approval ratio
+    delta_cap: 0.15    # max relative change per update
+    min_feedback: 5    # minimum feedback samples required to adjust
+  skew_threshold:
+    min: 0.50
+    max: 2.00
+    alpha: 0.20
+    ema_beta: 0.60
+    delta_cap: 0.15
+    min_feedback: 5
+  iqr_multiplier:
+    min: 1.0
+    max: 3.0
+    alpha: 0.15
+    ema_beta: 0.60
+    delta_cap: 0.10
+    min_feedback: 5
+  correlation_threshold:
+    min: 0.80
+    max: 0.99
+    alpha: 0.10
+    ema_beta: 0.60
+    delta_cap: 0.05
+    min_feedback: 5
+  robust_scale_outlier_threshold:
+    min: 2.0
+    max: 5.0
+    alpha: 0.15
+    ema_beta: 0.60
+    delta_cap: 0.10
+    min_feedback: 5
+  kurtosis_threshold:
+    min: 2.0
+    max: 6.0
+    alpha: 0.15
+    ema_beta: 0.60
+    delta_cap: 0.10
+    min_feedback: 5
+
+# Hybrid planner (Milestone 2) settings
+hybrid:
+  enabled: true            # master switch
+  bc_confidence_threshold: 0.60  # τ probability threshold for BC overrides
+  bc_model_path: null      # path to joblib RF model payload; null => rule-only
+
+# Missing value imputation rules
+R12:
+  name: numeric_imputation
+  description: Impute numeric columns using mean for low skew or median for high skew.
+  enabled: true
+  skew_threshold: 1.0
+
+R13:
+  name: impute_missing_categorical
+  description: Impute missing values in categorical or low-cardinality integer columns with the mode.
+  enabled: true
+
+R14:
+  name: missing_indicator
+  description: Add a binary column <col>_missing that flags rows where the original column had missing values.
+  enabled: true
+
+R15:
+  name: drop_id_columns
+  description: >
+    Drop columns that appear to be unique identifiers.  A column is considered an ID if its ratio of unique non-null values to total rows exceeds a specified threshold.
+  enabled: true
+  uniqueness_threshold: 0.95
+ 

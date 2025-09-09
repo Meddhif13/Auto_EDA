@@ -1,0 +1,16 @@
+dataset_name: syn_wide_numeric_redundancy_v1
+expected_actions:
+- impute_missing::num_5
+- add_indicator::num_5_missing
+- remove_outliers::num_10
+- drop_column::clusterB_1
+- drop_column::clusterB_2
+- drop_column::clusterB_3
+- drop_column::clusterB_4
+- drop_column::clusterB_5
+- scale_standard::num_5
+- scale_standard::num_10
+provenance:
+  recipe_file: corpora\expert\recipes\wide_numeric_redundancy.json
+  recipe_hash: f4e2eccf4892d154a0f5ebe3aebe7818f865513a2f23773c2d633783e812d041
+  generator: derive_ground_truth_v1

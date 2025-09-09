@@ -1,0 +1,12 @@
+dataset_name: syn_impute_mode_focus_v1_r6
+expected_actions:
+- impute_mode::cat_a
+- impute_mode::cat_b
+- impute_mode::cat_c
+- encode_one_hot::cat_a
+- encode_one_hot::cat_b
+- encode_one_hot::cat_c
+provenance:
+  recipe_file: corpora\expert\recipes_expanded\syn_impute_mode_focus_v1_r6.json
+  recipe_hash: 80e0f0953be2d9a4983badf710c5709f4168a8705151cbe12cbd98fdffec5dc2
+  generator: derive_ground_truth_v1

@@ -1,0 +1,6 @@
+dataset_id,classification,len_expected,len_observed,missing_core,unexpected_core,unexpected_benign
+syn_categorical_mix_scaling_v1,benign_extra,3,6,0,0,3
+syn_highcard_id_corr_v1,benign_extra,14,21,0,0,7
+syn_missing_skew_v1,benign_extra,5,7,0,0,2
+syn_mixed_full_suite_v1,benign_extra,15,26,0,0,11
+syn_wide_numeric_redundancy_v1,benign_extra,71,136,0,0,65

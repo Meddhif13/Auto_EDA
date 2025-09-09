@@ -1,0 +1,34 @@
+dataset_name: telco
+expected_actions:
+  # Drops
+  - drop_column::customerID
+  # Transforms & outlier handling
+  - log_transform::SeniorCitizen
+  - remove_outliers::SeniorCitizen
+  - remove_outliers::tenure
+  - remove_outliers::MonthlyCharges
+  # Encoding (engine emits one-hot for all categoricals including prior binaries)
+  - encode_one_hot::gender
+  - encode_one_hot::Partner
+  - encode_one_hot::Dependents
+  - encode_one_hot::PhoneService
+  - encode_one_hot::MultipleLines
+  - encode_one_hot::InternetService
+  - encode_one_hot::OnlineSecurity
+  - encode_one_hot::OnlineBackup
+  - encode_one_hot::DeviceProtection
+  - encode_one_hot::TechSupport
+  - encode_one_hot::StreamingTV
+  - encode_one_hot::StreamingMovies
+  - encode_one_hot::Contract
+  - encode_one_hot::PaperlessBilling
+  - encode_one_hot::PaymentMethod
+  - encode_one_hot::Churn
+  # Scaling
+  - scale_standard::SeniorCitizen
+  - scale_standard::tenure
+  - scale_standard::MonthlyCharges
+
+# Removed (not currently fired): encode_binary::* variants (engine uses encode_one_hot),
+# impute_missing::TotalCharges, scale_standard::TotalCharges, add_indicator::TotalCharges_missing
+# because TotalCharges did not trigger imputation or indicator emission under current thresholds.

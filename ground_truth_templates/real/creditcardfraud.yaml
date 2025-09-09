@@ -1,0 +1,6 @@
+dataset_name: creditcardfraud
+expected_actions:
+  - drop_column::Time
+  - log_transform::Amount
+  - remove_outliers::Amount
+  - scale_robust::Amount

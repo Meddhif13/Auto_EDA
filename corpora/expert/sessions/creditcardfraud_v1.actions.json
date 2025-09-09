@@ -1,0 +1,28 @@
+{
+  "session_id": "creditcardfraud_v1",
+  "dataset_id": "creditcardfraud",
+  "version": "v1",
+  "created": "2025-09-02T00:00:00Z",
+  "actions": [
+    "drop_column::Time",
+    "log_transform::Amount",
+    "remove_outliers::Amount",
+    "scale_robust::Amount"
+  ],
+  "notes": "Expert session includes dropping the unscaled time column, log-transforming and cleaning the amount feature, then robustly scaling it for modeling.",
+  "yaml_hash_ref": "9d2c125f6e4fdd1df774bb9f89fc176e310fb3ca2ea3b4dbf8e82773f370ac48",
+  "ground_truth_count": 4,
+  "session_action_count": 4,
+  "checksum_strategy": "sha256(join(actions,'\\n'))",
+  "tags": [
+    "baseline",
+    "expert",
+    "m4.5"
+  ],
+  "provenance": "human_curation_from_ground_truth_v1",
+  "constraints": {
+    "no_extra_actions": true,
+    "action_vocab_restricted": true,
+    "ordering_rule_version": "1.0"
+  }
+}

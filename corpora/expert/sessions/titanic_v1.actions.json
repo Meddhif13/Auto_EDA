@@ -1,0 +1,47 @@
+{
+  "session_id": "titanic_v1",
+  "dataset_id": "titanic",
+  "version": "v1",
+  "created": "2025-09-02T00:00:00Z",
+  "actions": [
+    "drop_column::PassengerId",
+    "drop_column::Cabin",
+    "impute_missing::Age",
+    "add_indicator::Age_missing",
+    "impute_missing::Embarked",
+    "add_indicator::Embarked_missing",
+    "remove_outliers::Survived",
+    "remove_outliers::Pclass",
+    "remove_outliers::Age",
+    "log_transform::SibSp",
+    "remove_outliers::SibSp",
+    "log_transform::Parch",
+    "remove_outliers::Parch",
+    "yeo_johnson_transform::Fare",
+    "remove_outliers::Fare",
+    "encode_one_hot::Sex",
+    "encode_one_hot::Embarked",
+    "scale_standard::Survived",
+    "scale_standard::Pclass",
+    "scale_standard::Age",
+    "scale_standard::SibSp",
+    "scale_standard::Parch",
+    "scale_robust::Fare"
+  ],
+  "notes": "Ordered actions reflect expert execution of ground truth, starting with drops, imputations and indicators, followed by transforms and outlier handling, then encoding and scaling.",
+  "yaml_hash_ref": "dab361c5cf6e1e4592d136e000a40008780e46d18e4641209c60373c3ad84680",
+  "ground_truth_count": 23,
+  "session_action_count": 23,
+  "checksum_strategy": "sha256(join(actions,'\\n'))",
+  "tags": [
+    "baseline",
+    "expert",
+    "m4.5"
+  ],
+  "provenance": "human_curation_from_ground_truth_v1",
+  "constraints": {
+    "no_extra_actions": true,
+    "action_vocab_restricted": true,
+    "ordering_rule_version": "1.0"
+  }
+}

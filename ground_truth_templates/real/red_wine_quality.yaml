@@ -1,0 +1,14 @@
+dataset_name: red_wine_quality
+expected_actions:
+  # Ordered to reflect applied sequence in expert session
+  - scale_standard::fixed_acidity
+  - scale_standard::volatile_acidity
+  - scale_standard::citric_acid
+  - scale_standard::residual_sugar
+  - scale_standard::chlorides
+  - scale_standard::free_sulfur_dioxide
+  - scale_standard::total_sulfur_dioxide
+  - scale_standard::density
+  - scale_standard::pH
+  - scale_standard::sulphates
+  - scale_standard::alcohol

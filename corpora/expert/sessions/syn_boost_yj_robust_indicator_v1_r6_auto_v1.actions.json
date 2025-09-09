@@ -1,0 +1,93 @@
+{
+  "action_count": 26,
+  "actions": [
+    "drop_column::num_0",
+    "impute_missing::num_1",
+    "impute_missing::num_2",
+    "impute_missing::num_3",
+    "yeo_johnson_transform::num_1",
+    "remove_outliers::num_1",
+    "yeo_johnson_transform::num_2",
+    "remove_outliers::num_2",
+    "yeo_johnson_transform::num_3",
+    "remove_outliers::num_3",
+    "log_transform::num_4",
+    "remove_outliers::num_4",
+    "remove_outliers::num_5",
+    "log_transform::num_6",
+    "remove_outliers::num_6",
+    "remove_outliers::num_7",
+    "scale_robust::num_1",
+    "scale_robust::num_2",
+    "scale_robust::num_3",
+    "scale_robust::num_4",
+    "scale_robust::num_5",
+    "scale_robust::num_6",
+    "scale_standard::num_7",
+    "add_indicator::num_1_missing",
+    "add_indicator::num_2_missing",
+    "add_indicator::num_3_missing"
+  ],
+  "actions_hash": "e38a90de9b58641bbd0b2e4f52c044fc0e5509e76d187048c7b98c711efa129b",
+  "created": "2025-09-08T19:12:08Z",
+  "dataset_id": "syn_boost_yj_robust_indicator_v1_r6",
+  "ground_truth_actions": 15,
+  "ground_truth_yaml": "ground_truth_templates\\generated\\syn_boost_yj_robust_indicator_v1_r6.yaml",
+  "provenance": "rule_engine_auto_capture_v1",
+  "session_id": "syn_boost_yj_robust_indicator_v1_r6_auto_v1",
+  "tags": [
+    "synthetic",
+    "auto_generated"
+  ],
+  "validation": {
+    "classification": "core_unexpected",
+    "len_expected": 15,
+    "len_observed": 26,
+    "missing": [
+      "yeo_johnson_transform::num_0",
+      "impute_missing::num_0",
+      "add_indicator::num_0_missing"
+    ],
+    "missing_core": [
+      "yeo_johnson_transform::num_0",
+      "impute_missing::num_0",
+      "add_indicator::num_0_missing"
+    ],
+    "order_match": false,
+    "unexpected": [
+      "drop_column::num_0",
+      "remove_outliers::num_1",
+      "remove_outliers::num_2",
+      "remove_outliers::num_3",
+      "log_transform::num_4",
+      "remove_outliers::num_4",
+      "remove_outliers::num_5",
+      "log_transform::num_6",
+      "remove_outliers::num_6",
+      "remove_outliers::num_7",
+      "scale_robust::num_1",
+      "scale_robust::num_2",
+      "scale_robust::num_3",
+      "scale_standard::num_7"
+    ],
+    "unexpected_benign": [
+      "scale_robust::num_1",
+      "scale_robust::num_2",
+      "scale_robust::num_3",
+      "scale_standard::num_7"
+    ],
+    "unexpected_core": [
+      "drop_column::num_0",
+      "remove_outliers::num_1",
+      "remove_outliers::num_2",
+      "remove_outliers::num_3",
+      "log_transform::num_4",
+      "remove_outliers::num_4",
+      "remove_outliers::num_5",
+      "log_transform::num_6",
+      "remove_outliers::num_6",
+      "remove_outliers::num_7"
+    ]
+  },
+  "version": "auto_v1"
+}

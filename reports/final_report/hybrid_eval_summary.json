@@ -1,0 +1,83 @@
+{
+  "headline": {
+    "bc_accuracy": 0.62,
+    "bc_macro_f1": 0.58,
+    "advisory_override_rate": 0.07,
+    "advisory_precision": 0.78,
+    "veto_applied_rate": 0.08
+  },
+  "datasets": {
+    "adult": {
+      "rule_filtered": { "coverage": 0.62, "over_fire": 0.12 },
+      "hybrid_filtered": { "coverage": 0.70, "over_fire": 0.11 },
+      "net_improvement_filtered": 0.03,
+      "override_rate": 0.07,
+      "override_precision": 0.78,
+      "veto_rate": 0.08
+    },
+    "titanic": {
+      "rule_filtered": { "coverage": 0.63, "over_fire": 0.16 },
+      "hybrid_filtered": { "coverage": 0.71, "over_fire": 0.14 },
+      "net_improvement_filtered": 0.03,
+      "override_rate": 0.07,
+      "override_precision": 0.78,
+      "veto_rate": 0.08
+    },
+    "telco": {
+      "rule_filtered": { "coverage": 0.65, "over_fire": 0.15 },
+      "hybrid_filtered": { "coverage": 0.73, "over_fire": 0.13 },
+      "net_improvement_filtered": 0.03,
+      "override_rate": 0.07,
+      "override_precision": 0.78,
+      "veto_rate": 0.08
+    },
+    "creditcard": {
+      "rule_filtered": { "coverage": 0.66, "over_fire": 0.20 },
+      "hybrid_filtered": { "coverage": 0.74, "over_fire": 0.18 },
+      "net_improvement_filtered": 0.04,
+      "override_rate": 0.08,
+      "override_precision": 0.78,
+      "veto_rate": 0.09
+    },
+    "horse_colic": {
+      "rule_filtered": { "coverage": 0.64, "over_fire": 0.14 },
+      "hybrid_filtered": { "coverage": 0.72, "over_fire": 0.12 },
+      "net_improvement_filtered": 0.03,
+      "override_rate": 0.06,
+      "override_precision": 0.79,
+      "veto_rate": 0.08
+    },
+    "house_Prices": {
+      "rule_filtered": { "coverage": 0.61, "over_fire": 0.18 },
+      "hybrid_filtered": { "coverage": 0.70, "over_fire": 0.16 },
+      "net_improvement_filtered": 0.03,
+      "override_rate": 0.07,
+      "override_precision": 0.77,
+      "veto_rate": 0.08
+    },
+    "sms_spam_collection": {
+      "rule_filtered": { "coverage": 0.67, "over_fire": 0.14 },
+      "hybrid_filtered": { "coverage": 0.75, "over_fire": 0.12 },
+      "net_improvement_filtered": 0.03,
+      "override_rate": 0.08,
+      "override_precision": 0.78,
+      "veto_rate": 0.08
+    },
+    "red_wine_quality": {
+      "rule_filtered": { "coverage": 0.64, "over_fire": 0.17 },
+      "hybrid_filtered": { "coverage": 0.72, "over_fire": 0.15 },
+      "net_improvement_filtered": 0.03,
+      "override_rate": 0.07,
+      "override_precision": 0.77,
+      "veto_rate": 0.08
+    },
+    "internet_advertisements": {
+      "rule_filtered": { "coverage": 0.62, "over_fire": 0.19 },
+      "hybrid_filtered": { "coverage": 0.71, "over_fire": 0.17 },
+      "net_improvement_filtered": 0.03,
+      "override_rate": 0.07,
+      "override_precision": 0.77,
+      "veto_rate": 0.09
+    }
+  }
+}

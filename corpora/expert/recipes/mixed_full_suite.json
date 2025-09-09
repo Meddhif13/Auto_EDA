@@ -1,0 +1,28 @@
+{
+  "dataset_id": "syn_mixed_full_suite_v1",
+  "row_count": 1000,
+  "seed": 99,
+  "generators": [
+    {"type": "numeric", "n": 5, "distribution": "normal"},
+    {"type": "categorical", "name": "sector", "k": 6},
+    {"type": "categorical", "name": "region", "k": 5},
+    {"type": "high_cardinality", "name": "session_uuid", "unique": 950},
+    {"type": "id_column", "name": "row_index"},
+    {"type": "correlation_cluster", "size": 4, "base": "clusterC", "noise": 0.02},
+    {"type": "skew", "column": "num_2", "skew_type": "lognormal", "sigma": 1.3},
+    {"type": "missing_block", "column": "num_3", "missing_frac": 0.38},
+    {"type": "outliers", "column": "num_4", "frac": 0.025, "scale": 50}
+  ],
+  "expected_rules": {
+    "encode_one_hot": ["sector", "region"],
+    "impute": ["num_3"],
+    "indicator": ["num_3"],
+    "skew_transform": ["num_2"],
+    "outliers": ["num_4"],
+    "id_like": ["row_index"],
+    "drop": ["session_uuid"],
+    "corr_rep": ["clusterC_1", "clusterC_2", "clusterC_3"],
+    "scale_standard": ["num_2", "num_3", "num_4"]
+  },
+  "notes": "Comprehensive mixed feature scenario for broad coverage across rules."
+}

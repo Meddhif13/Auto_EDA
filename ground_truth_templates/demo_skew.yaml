@@ -1,0 +1,8 @@
+dataset_name: demo_skew
+expected_actions:
+  - rule_id: R4
+    column: skewed_col
+  - rule_id: R5
+    column: skewed_col
+  - rule_id: R8
+    column: skewed_col

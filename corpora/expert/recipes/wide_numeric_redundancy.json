@@ -1,0 +1,19 @@
+{
+  "dataset_id": "syn_wide_numeric_redundancy_v1",
+  "row_count": 300,
+  "seed": 23,
+  "generators": [
+    {"type": "wide_numeric", "n": 60},
+    {"type": "correlation_cluster", "size": 6, "base": "clusterB", "noise": 0.015},
+    {"type": "missing_block", "column": "num_5", "missing_frac": 0.32},
+    {"type": "outliers", "column": "num_10", "frac": 0.02, "scale": 20}
+  ],
+  "expected_rules": {
+    "impute": ["num_5"],
+    "indicator": ["num_5"],
+    "outliers": ["num_10"],
+    "corr_rep": ["clusterB_1", "clusterB_2", "clusterB_3", "clusterB_4", "clusterB_5"],
+    "scale_standard": ["num_5", "num_10"]
+  },
+  "notes": "Wide numeric set to test scalability and correlation redundancy handling."
+}

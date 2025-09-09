@@ -1,0 +1,20 @@
+dataset_name: adult
+expected_actions:
+  - drop_column::id
+  - impute_mode::workclass
+  - impute_mode::occupation
+  - impute_mode::native.country
+  - encode_one_hot::workclass
+  - encode_one_hot::education
+  - encode_one_hot::marital.status
+  - encode_one_hot::occupation
+  - encode_one_hot::relationship
+  - encode_one_hot::race
+  - encode_one_hot::sex
+  - encode_one_hot::native.country
+  - scale_standard::age
+  - scale_standard::fnlwgt
+  - scale_standard::education.num
+  - scale_standard::capital.gain
+  - scale_standard::capital.loss
+  - scale_standard::hours.per.week

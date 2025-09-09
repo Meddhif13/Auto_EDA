@@ -1,0 +1,199 @@
+{
+  "markdown": "# Overview\nSession: `eda_v1_2_1_20250817_171852`  \nRuleset: `1.2.1`  \nConfig Hash: `1b8a9980dd5a` (eda_rules.yaml)  \nTotal actions: 2\n\n## Calibration\nNo calibration info.\n\n## Action Timeline\n| Step | Action | Column | Source | Conf | Original | Rationale |\n|------|--------|--------|--------|------|----------|-----------|\n| 1 | drop_column | a | rule |  |  |  |\n| 2 | drop_column | b | rule |  |  |  |\n\n## Source Breakdown\n| Source | Count | % |\n|--------|-------|---|\n| rule | 2 | 100.0% |\n\n## Threshold Snapshot\n| Threshold | Base | Calibrated |\n|-----------|------|------------|\n| correlation_threshold | 0.95 |  |\n| iqr_multiplier | 1.5 |  |\n| kurtosis_threshold | 3.0 |  |\n| missing_threshold | 0.3 |  |\n| robust_scale_outlier_threshold | 3.0 |  |\n| skew_threshold | 1.0 |  |\n\n## Action Distribution\n| Action | Count |\n|--------|-------|\n| drop_column | 2 |\n\n## Override Statistics\nOverrides: 0 / 2 (0.0%)  \nSame-action confidences: 0\n\n## Per-Column Metric Deltas\n### a\n| Metric | Old | New | \u0394 |\n|--------|-----|-----|---|\n| missing_pct | 0.3333333333333333 | None |  |\n| skew | nan | None |  |\n| n_unique | 2 | None |  |\n",
+  "summary": {
+    "timeline": [
+      {
+        "step": 1,
+        "action": "drop_column",
+        "column": "a",
+        "source": "rule",
+        "confidence": null,
+        "original": null,
+        "rationale": null
+      },
+      {
+        "step": 2,
+        "action": "drop_column",
+        "column": "b",
+        "source": "rule",
+        "confidence": null,
+        "original": null,
+        "rationale": null
+      }
+    ],
+    "source": {
+      "rule": {
+        "count": 2,
+        "pct": 1.0
+      }
+    },
+    "actions": {
+      "drop_column": 2
+    }
+  },
+  "deltas": [
+    {
+      "column": "a",
+      "changes": {
+        "missing_pct": {
+          "old": 0.3333333333333333,
+          "new": null,
+          "delta": null
+        },
+        "skew": {
+          "old": NaN,
+          "new": null,
+          "delta": null
+        },
+        "n_unique": {
+          "old": 2,
+          "new": null,
+          "delta": null
+        }
+      }
+    }
+  ],
+  "validation": null,
+  "feedback": null,
+  "session": {
+    "session_id": "eda_v1_2_1_20250817_171852",
+    "rule_version": "1.2.1"
+  },
+  "config": {
+    "path": "config/eda_rules.yaml",
+    "hash": "1b8a9980dd5abdbfc37b46273b472cf70669c88a6eb91f8048ac1607a4130892",
+    "parsed": {
+      "version": "1.5.0",
+      "missing_threshold": 0.3,
+      "skew_threshold": 1.0,
+      "iqr_multiplier": 1.5,
+      "correlation_threshold": 0.95,
+      "max_categorical_cardinality": 10,
+      "categorical_ratio_threshold": 0.05,
+      "max_ordinal_unique": 10,
+      "robust_scale_outlier_threshold": 3.0,
+      "kurtosis_threshold": 3.0,
+      "scale_numeric": true,
+      "adaptive_thresholds": {
+        "missing_threshold": {
+          "min": 0.15,
+          "max": 0.6,
+          "alpha": 0.2,
+          "ema_beta": 0.6,
+          "delta_cap": 0.15,
+          "min_feedback": 5
+        },
+        "skew_threshold": {
+          "min": 0.5,
+          "max": 2.0,
+          "alpha": 0.2,
+          "ema_beta": 0.6,
+          "delta_cap": 0.15,
+          "min_feedback": 5
+        },
+        "iqr_multiplier": {
+          "min": 1.0,
+          "max": 3.0,
+          "alpha": 0.15,
+          "ema_beta": 0.6,
+          "delta_cap": 0.1,
+          "min_feedback": 5
+        },
+        "correlation_threshold": {
+          "min": 0.8,
+          "max": 0.99,
+          "alpha": 0.1,
+          "ema_beta": 0.6,
+          "delta_cap": 0.05,
+          "min_feedback": 5
+        },
+        "robust_scale_outlier_threshold": {
+          "min": 2.0,
+          "max": 5.0,
+          "alpha": 0.15,
+          "ema_beta": 0.6,
+          "delta_cap": 0.1,
+          "min_feedback": 5
+        },
+        "kurtosis_threshold": {
+          "min": 2.0,
+          "max": 6.0,
+          "alpha": 0.15,
+          "ema_beta": 0.6,
+          "delta_cap": 0.1,
+          "min_feedback": 5
+        }
+      },
+      "hybrid": {
+        "enabled": true,
+        "bc_confidence_threshold": 0.6,
+        "bc_model_path": null
+      },
+      "R12": {
+        "name": "numeric_imputation",
+        "description": "Impute numeric columns using mean for low skew or median for high skew.",
+        "enabled": true,
+        "skew_threshold": 1.0
+      },
+      "R13": {
+        "name": "impute_missing_categorical",
+        "description": "Impute missing values in categorical or low-cardinality integer columns with the mode.",
+        "enabled": true
+      },
+      "R14": {
+        "name": "missing_indicator",
+        "description": "Add a binary column <col>_missing that flags rows where the original column had missing values.",
+        "enabled": true
+      },
+      "R15": {
+        "name": "drop_id_columns",
+        "description": "Drop columns that appear to be unique identifiers.  A column is considered an ID if its ratio of unique non-null values to total rows exceeds a specified threshold.\n",
+        "enabled": true,
+        "uniqueness_threshold": 0.95
+      }
+    }
+  },
+  "threshold_snapshot": [
+    [
+      "correlation_threshold",
+      0.95,
+      null
+    ],
+    [
+      "iqr_multiplier",
+      1.5,
+      null
+    ],
+    [
+      "kurtosis_threshold",
+      3.0,
+      null
+    ],
+    [
+      "missing_threshold",
+      0.3,
+      null
+    ],
+    [
+      "robust_scale_outlier_threshold",
+      3.0,
+      null
+    ],
+    [
+      "skew_threshold",
+      1.0,
+      null
+    ]
+  ],
+  "override_stats": {
+    "total": 2,
+    "overrides": 0,
+    "override_rate": 0.0,
+    "same_action_conf": 0,
+    "avg_bc_confidence": null
+  },
+  "dataset_profiles": {
+    "before": null,
+    "after": null
+  }
+}

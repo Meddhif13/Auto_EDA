@@ -1,0 +1,46 @@
+{
+  "_instructions": [
+    "Replace __DATASET_ID__ etc. with real values; keep structure stable for hashing.",
+    "session_id format: <dataset_id>_v<integer> (increment when semantics change).",
+    "Only include metadata for columns touched in each step to keep file small.",
+    "Set overrides_rule=true only when deliberately diverging from baseline rule engine.",
+    "Rationale pattern: R<rule> <action> reason=<why> metric=<name> value=<val> [threshold=<th>] OR OVERRIDE R<rule> -> <alt_action> ..."
+  ],
+  "session_id": "__DATASET_ID___v1",
+  "dataset_id": "__DATASET_ID__",
+  "dataset_version": "1.0",
+  "created_utc": "__ISO8601_UTC__",
+  "author": "__INITIALS__",
+  "source": "expert",
+  "tool_version": "__AUTOEDA_VERSION__",
+  "notes": "__SHORT_SUMMARY__",
+  "steps": [
+    {
+      "idx": 0,
+      "timestamp": "__ISO8601_STEP__",
+      "action": {
+        "action": "__ACTION_ID__",
+        "column": "__COLUMN_NAME__",
+        "params": { "__PARAM_KEY__": "__VALUE__" }
+      },
+      "rationale": "R3 impute_missing reason=fill_missing metric=missing_pct value=0.19 strategy=median",
+      "source": "expert",
+      "metadata_before": {
+        "num_rows": 0,
+        "num_columns": 0,
+        "columns": {
+          "__COLUMN_NAME__": {
+            "missing_pct": 0.0,
+            "n_unique": 0,
+            "skew": 0.0,
+            "kurtosis": 0.0,
+            "dtype": "float64"
+          }
+        },
+        "correlation_matrix": { "__COLUMN_NAME__": {} }
+      },
+      "overrides_rule": false,
+      "tags": ["__TAG__"]
+    }
+  ]
+}

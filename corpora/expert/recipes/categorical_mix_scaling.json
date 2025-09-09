@@ -1,0 +1,22 @@
+{
+  "dataset_id": "syn_categorical_mix_scaling_v1",
+  "row_count": 600,
+  "seed": 11,
+  "generators": [
+    {"type": "numeric", "n": 2, "distribution": "uniform"},
+    {"type": "categorical", "name": "color", "k": 4, "probs": [0.5, 0.2, 0.2, 0.1]},
+    {"type": "categorical", "name": "shape", "k": 3},
+    {"type": "skew", "column": "num_0", "skew_type": "lognormal", "sigma": 1.1},
+    {"type": "missing_block", "column": "num_1", "missing_frac": 0.4},
+    {"type": "outliers", "column": "num_0", "frac": 0.01, "scale": 30}
+  ],
+  "expected_rules": {
+    "skew_transform": ["num_0"],
+    "impute": ["num_1"],
+    "indicator": ["num_1"],
+    "outliers": ["num_0"],
+    "encode_one_hot": ["color", "shape"],
+    "scale_standard": ["num_0", "num_1"]
+  },
+  "notes": "Categorical mixture with skew, missingness, outliers, expecting encoding & scaling."
+}

@@ -1,0 +1,149 @@
+########################
+# Python bytecode / cache
+########################
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+########################
+# Virtual environments
+########################
+.venv/
+venv/
+env/
+.env/
+.conda/
+
+########################
+# Build / packaging
+########################
+build/
+dist/
+*.egg-info/
+.eggs/
+
+########################
+# Jupyter / notebooks
+########################
+.ipynb_checkpoints/
+
+########################
+# Logs & runtime artefacts
+########################
+logs/
+!logs/.gitkeep
+*.log
+*.tmp
+
+########################
+# Model / data artefacts
+########################
+learning/models/
+*.joblib
+*.pkl
+*.pt
+*.onnx
+*.h5
+*.ckpt
+*.feedback.json
+
+########################
+# Coverage / test reports
+########################
+.coverage*
+coverage/
+htmlcov/
+
+########################
+# IDE / OS files
+########################
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+########################
+# Documents / exports
+########################
+*docx
+*.pdf
+*.xlsx
+
+########################
+# Yarn / Node leftovers (if any UI experiments)
+########################
+node_modules/
+
+########################
+# Local configs
+########################
+*.local.yaml
+*.secrets.yaml
+
+docs/GPT_prompt.md
+stress_data/real/creditcard.csv
+stress_data/real/household_power_consumption.csv
+
+########################
+# Academic repo policy: keep code & docs; ignore data/outputs
+########################
+
+# Datasets and stress data (keep README placeholders)
+datasets/
+stress_data/
+!**/README.md
+!**/.gitkeep
+
+# Generated research artefacts & experiment outputs
+reports_final/
+reports_final_adv/
+reports_final_syn/
+reports/demo_*/
+reports/final_report/**
+reports/**/figures/**
+reports/**/artifacts/**
+reports/**/sources/**
+reports/**/per_dataset/**
+reports/*hybrid_eval*.json
+reports/*/hybrid_eval*.json
+
+# Learning/ML outputs and local data caches
+learning/data/
+learning/eval/
+learning/models/
+learning/imitation/**/checkpoints/**
+learning/imitation/**/runs/**
+
+# Run logs from common ML tools
+wandb/
+mlruns/
+lightning_logs/
+
+# Local feedback and metadata (may contain private annotations)
+feedback/
+metadata/
+
+# Threshold snapshots and other ephemeral state
+threshold_snapshots/
+
+# Always allow keep-files to preserve empty dirs
+!**/.gitkeep
+
+########################
+# Allowlist: commit final report artifacts
+########################
+!reports/final_report/
+!reports/final_report/**
+
+########################
+# Docs curation: ignore all docs except curated PhD-level pages
+########################
+docs/
+docs/**
+docs/final_state.md
+docs/architecture_overview.md
+docs/.gitkeep
+/docs

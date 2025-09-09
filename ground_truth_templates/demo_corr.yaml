@@ -1,0 +1,12 @@
+dataset_name: demo_corr
+expected_actions:
+  - rule_id: R6
+    column: y
+  - rule_id: R5
+    column: x
+  - rule_id: R5
+    column: y
+  - rule_id: R8
+    column: x
+  - rule_id: R8
+    column: y

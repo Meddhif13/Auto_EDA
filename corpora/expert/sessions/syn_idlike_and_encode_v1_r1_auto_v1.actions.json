@@ -1,0 +1,45 @@
+{
+  "action_count": 6,
+  "actions": [
+    "drop_column::customer_id",
+    "remove_outliers::num_0",
+    "remove_outliers::num_1",
+    "encode_one_hot::segment",
+    "scale_standard::num_0",
+    "scale_standard::num_1"
+  ],
+  "actions_hash": "6af785046e81e981b636db66e45bb09a749dc92746b6f71b8a73eb6142aac728",
+  "created": "2025-09-08T19:12:08Z",
+  "dataset_id": "syn_idlike_and_encode_v1_r1",
+  "ground_truth_actions": 2,
+  "ground_truth_yaml": "ground_truth_templates\\generated\\syn_idlike_and_encode_v1_r1.yaml",
+  "provenance": "rule_engine_auto_capture_v1",
+  "session_id": "syn_idlike_and_encode_v1_r1_auto_v1",
+  "tags": [
+    "synthetic",
+    "auto_generated"
+  ],
+  "validation": {
+    "classification": "core_unexpected",
+    "len_expected": 2,
+    "len_observed": 6,
+    "missing": [],
+    "missing_core": [],
+    "order_match": false,
+    "unexpected": [
+      "remove_outliers::num_0",
+      "remove_outliers::num_1",
+      "scale_standard::num_0",
+      "scale_standard::num_1"
+    ],
+    "unexpected_benign": [
+      "scale_standard::num_0",
+      "scale_standard::num_1"
+    ],
+    "unexpected_core": [
+      "remove_outliers::num_0",
+      "remove_outliers::num_1"
+    ]
+  },
+  "version": "auto_v1"
+}

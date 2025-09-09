@@ -1,0 +1,42 @@
+{
+  "session_id": "adult_v1",
+  "dataset_id": "adult",
+  "version": "v1",
+  "created": "2025-09-02T00:00:00Z",
+  "actions": [
+    "drop_column::id",
+    "impute_mode::workclass",
+    "impute_mode::occupation",
+    "impute_mode::native.country",
+    "encode_one_hot::workclass",
+    "encode_one_hot::education",
+    "encode_one_hot::marital.status",
+    "encode_one_hot::occupation",
+    "encode_one_hot::relationship",
+    "encode_one_hot::race",
+    "encode_one_hot::sex",
+    "encode_one_hot::native.country",
+    "scale_standard::age",
+    "scale_standard::fnlwgt",
+    "scale_standard::education.num",
+    "scale_standard::capital.gain",
+    "scale_standard::capital.loss",
+    "scale_standard::hours.per.week"
+  ],
+  "notes": "Ordered session drops the identifier, imputes missing categorical fields, encodes all categorical variables, then scales numeric features per best practice.",
+  "yaml_hash_ref": "c69546c63d3b25320082e3de0a0270550100431076ac11f76c0718fdccedf5f5",
+  "ground_truth_count": 18,
+  "session_action_count": 18,
+  "checksum_strategy": "sha256(join(actions,'\\n'))",
+  "tags": [
+    "baseline",
+    "expert",
+    "m4.5"
+  ],
+  "provenance": "human_curation_from_ground_truth_v1",
+  "constraints": {
+    "no_extra_actions": true,
+    "action_vocab_restricted": true,
+    "ordering_rule_version": "1.0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "dataset_id": "syn_skew_yj_robust_scale_v1",
+  "row_count": 1000,
+  "seed": 101,
+  "generators": [
+    {"type": "numeric", "n": 3, "distribution": "normal"},
+    {"type": "skew", "column": "num_0", "skew_type": "lognormal", "sigma": 1.4},
+    {"type": "skew", "column": "num_1", "skew_type": "lognormal", "sigma": 1.0},
+    {"type": "outliers", "column": "num_2", "frac": 0.03, "scale": 20}
+  ],
+  "expected_rules": {
+    "skew_transform_yj": ["num_0", "num_1"],
+    "scale_robust": ["num_2"]
+  },
+  "notes": "Strong skew pushes Yeo-Johnson; outliers call for robust scaling."
+}

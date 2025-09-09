@@ -1,0 +1,10 @@
+dataset_name: demo_imputation
+expected_actions:
+  - rule_id: R12
+    column: num
+  - rule_id: R13
+    column: cat
+  - rule_id: R14
+    column: num_missing
+  - rule_id: R14
+    column: cat_missing

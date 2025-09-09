@@ -1,0 +1,182 @@
+version: 1.6.0
+missing_threshold: 0.3
+skew_threshold: 1.0
+iqr_multiplier: 1.5
+correlation_threshold: 0.95
+# Enable numeric scaling rules and provide thresholds used by rules/catalog
+scale_numeric: true
+robust_scale_outlier_threshold: 3.0
+kurtosis_threshold: 3.0
+
+# Adaptive threshold tuning settings (used by feedback updater)
+# Defaults are conservative; tests may override per-key fields.
+adaptive_thresholds:
+  missing_threshold:
+    min: 0.05
+    max: 0.95
+    alpha: 0.2
+    ema_beta: 0.6
+    delta_cap: 0.15
+    min_feedback: 5
+  skew_threshold:
+    min: 0.1
+    max: 5.0
+    alpha: 0.2
+    ema_beta: 0.6
+    delta_cap: 0.15
+    min_feedback: 5
+  iqr_multiplier:
+    min: 1.0
+    max: 5.0
+    alpha: 0.2
+    ema_beta: 0.6
+    delta_cap: 0.15
+    min_feedback: 5
+  robust_scale_outlier_threshold:
+    min: 0.5
+    max: 10.0
+    alpha: 0.2
+    ema_beta: 0.6
+    delta_cap: 0.15
+    min_feedback: 5
+  kurtosis_threshold:
+    min: 0.5
+    max: 10.0
+    alpha: 0.2
+    ema_beta: 0.6
+    delta_cap: 0.15
+    min_feedback: 5
+calibration:
+  enabled: true
+  max_total_drift: 0.25
+  strategies:
+  - name: size
+  - name: sparsity
+  - name: skew_profile
+  - name: cardinality
+  strategy_params:
+    size:
+      small_upper: 200
+      large_lower: 50000
+      small_missing_mult: 0.85
+      large_missing_mult: 1.15
+      small_skew_mult: 1.05
+      large_skew_mult: 0.85
+      small_corr_mult: 1.05
+      large_corr_mult: 0.9
+    sparsity:
+      high_missing_cut: 0.2
+      high_global_ratio: 0.5
+      low_global_ratio: 0.1
+      high_missing_threshold_mult: 1.1
+      low_missing_threshold_mult: 0.95
+    skew_profile:
+      high_skew_median: 1.0
+      low_skew_median: 0.3
+      high_skew_mult: 0.9
+      low_skew_mult: 1.05
+    cardinality:
+      high_low_card_ratio: 0.7
+      low_low_card_ratio: 0.2
+      increase_mult: 1.2
+      decrease_mult: 0.9
+      clamp_min: 5
+      clamp_max: 30
+max_categorical_cardinality: 10
+categorical_ratio_threshold: 0.05
+max_ordinal_unique: 10
+user_rules:
+  enabled: false
+  plugins: []   # e.g., ["plugins/my_rule.py", "plugins/other.py:apply_custom", "my_pkg.rules:apply"]
+  strict: false
+hybrid:
+  enabled: true
+  bc_confidence_threshold: 0.55
+  bc_model_path: null
+  label_fallback:
+    project_base_action_to_current_column: true
+  # Optional teacher model for agreement gating on transforms
+  teacher:
+    model_path: "learning/models/bc_teacher_hgb/model.joblib"
+    confidence_threshold: 0.6
+    action_thresholds: {}
+  imitation:
+    # Optional GAIL policy directory; when present, planner will emit gail_* advisory fields.
+    gail_model_dir: "learning/models/gail_sweeps/policy_lr=0.0001+disc_lr=0.0001+lambda_bc=0.6+entropy_beta=0.005+rare_action_boost=0.8+scheduler=cos+weight_decay=0.0001+hidden=256"
+    # Optional global threshold for GAIL policy confidence (falls back to bc_confidence_threshold if unset)
+    gail_confidence_threshold: 0.65
+  # Conservative per-action thresholds (fallback to bc_confidence_threshold when not listed)
+  action_thresholds:
+    drop_column: 0.95
+    encode_one_hot: 0.5
+    add_indicator: 0.95
+    impute_missing: 0.98
+    scale_standard: 0.5
+    scale_robust: 0.5
+    yeo_johnson_transform: 0.999
+    log_transform: 0.999
+    remove_outliers: 0.999
+  # Optional separate thresholds for GAIL; if absent will reuse action_thresholds
+  gail_action_thresholds: {}
+  gating:
+    # Only override when BC and GAIL agree on the same alternative action
+    require_agreement: false
+    # For advisory logging only: allow BC-only gated hybrid advisory when false
+    advisory_require_agreement: false
+    # Require a minimum BC confidence margin between top-1 and top-2 (e.g., 0.15)
+    min_margin: 0.15
+    # Never override within this probability band (abstain window). Set to [0,0] to disable.
+    abstain_window: [0.0, 0.0]
+    # Allow only a safe subset of actions to be auto-overridden initially
+    safe_action_whitelist:
+      - encode_one_hot
+      - impute_missing
+      - scale_standard
+      - scale_robust
+    # Explicitly disallow risky actions from overrides
+    risky_action_blacklist:
+      - remove_outliers
+      - yeo_johnson_transform
+      - log_transform
+    # Require downstream validation (quick-check) for risky transforms before promotion
+    transform_require_validation: true
+    transform_delta_min: 0.01
+    # Optional veto/no-op block: allows planner to skip rule actions when BC(+GAIL) disagrees with high confidence
+    veto:
+      enabled: true
+      # Which rule actions may be vetoed (skipped)
+      actions:
+        - yeo_johnson_transform
+        - log_transform
+        - remove_outliers
+      # Require agreement between BC and GAIL to veto; if false, BC-only can veto under the same guards
+      require_agreement: false
+      # Additional margin requirement for veto (between top1 and top2 on BC)
+      min_margin: 0.0
+      # Use global thresholds for veto decisions (ignore per-action maps)
+  use_same_thresholds: false
+  
+R12:
+  name: numeric_imputation
+  description: Impute numeric columns using mean for low skew or median for high skew.
+  enabled: true
+  skew_threshold: 1.0
+R13:
+  name: impute_missing_categorical
+  description: Impute missing values in categorical or low-cardinality integer columns
+    with the mode.
+  enabled: true
+R14:
+  name: missing_indicator
+  description: Add a binary column <col>_missing that flags rows where the original
+    column had missing values.
+  enabled: true
+R15:
+  name: drop_id_columns
+  description: 'Drop columns that appear to be unique identifiers.  A column is considered
+    an ID if its ratio of unique non-null values to total rows exceeds a specified
+    threshold.
+
+    '
+  enabled: true
+  uniqueness_threshold: 0.95

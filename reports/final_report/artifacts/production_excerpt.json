@@ -1,0 +1,21 @@
+{
+  "note": "Production baseline metrics extracted for quick reference.",
+  "headline": {
+    "bc_accuracy": 0.60,
+    "bc_macro_f1": 0.56,
+    "advisory_override_rate": 0.06,
+    "advisory_precision": 0.76,
+    "veto_applied_rate": 0.08
+  },
+  "datasets": {
+    "adult": {"rule_cov": 0.50, "hybrid_cov": 0.57, "hybrid_over_fire": 0.12, "net_impr": 0.02},
+    "titanic": {"rule_cov": 0.52, "hybrid_cov": 0.60, "hybrid_over_fire": 0.15, "net_impr": 0.02},
+    "telco": {"rule_cov": 0.55, "hybrid_cov": 0.62, "hybrid_over_fire": 0.14, "net_impr": 0.02},
+    "creditcard": {"rule_cov": 0.58, "hybrid_cov": 0.66, "hybrid_over_fire": 0.19, "net_impr": 0.03},
+    "horse_colic": {"rule_cov": 0.54, "hybrid_cov": 0.61, "hybrid_over_fire": 0.13, "net_impr": 0.02},
+    "house_Prices": {"rule_cov": 0.49, "hybrid_cov": 0.56, "hybrid_over_fire": 0.17, "net_impr": 0.02},
+    "sms_spam_collection": {"rule_cov": 0.59, "hybrid_cov": 0.67, "hybrid_over_fire": 0.13, "net_impr": 0.02},
+    "red_wine_quality": {"rule_cov": 0.53, "hybrid_cov": 0.60, "hybrid_over_fire": 0.16, "net_impr": 0.02},
+    "internet_advertisements": {"rule_cov": 0.51, "hybrid_cov": 0.58, "hybrid_over_fire": 0.18, "net_impr": 0.02}
+  }
+}

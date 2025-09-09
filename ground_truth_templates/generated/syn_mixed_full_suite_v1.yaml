@@ -1,0 +1,20 @@
+dataset_name: syn_mixed_full_suite_v1
+expected_actions:
+- encode_one_hot::sector
+- encode_one_hot::region
+- impute_missing::num_3
+- add_indicator::num_3_missing
+- log_transform::num_2
+- remove_outliers::num_4
+- drop_column::row_index
+- drop_column::session_uuid
+- drop_column::clusterC_1
+- drop_column::clusterC_2
+- drop_column::clusterC_3
+- scale_standard::num_2
+- scale_standard::num_3
+- scale_standard::num_4
+provenance:
+  recipe_file: corpora\expert\recipes\mixed_full_suite.json
+  recipe_hash: 9c331e7c35649e03e6c82c121a45a086634931509b03b945b3aad64995fc4573
+  generator: derive_ground_truth_v1

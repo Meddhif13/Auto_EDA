@@ -1,0 +1,4 @@
+dataset_name: demo_constant
+expected_actions:
+  - rule_id: R2
+    column: constant_col

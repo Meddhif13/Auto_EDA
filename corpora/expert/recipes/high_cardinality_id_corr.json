@@ -1,0 +1,24 @@
+{
+  "dataset_id": "syn_highcard_id_corr_v1",
+  "row_count": 800,
+  "seed": 7,
+  "generators": [
+    {"type": "numeric", "n": 3, "distribution": "normal"},
+    {"type": "high_cardinality", "name": "user_token", "unique": 760},
+    {"type": "id_column", "name": "row_id"},
+    {"type": "correlation_cluster", "size": 5, "base": "clusterA", "noise": 0.01},
+    {"type": "missing_block", "column": "num_0", "missing_frac": 0.35},
+    {"type": "skew", "column": "num_1", "skew_type": "lognormal", "sigma": 1.4},
+    {"type": "outliers", "column": "num_2", "frac": 0.03, "scale": 40}
+  ],
+  "expected_rules": {
+    "impute": ["num_0"],
+    "indicator": ["num_0"],
+    "skew_transform": ["num_1"],
+    "outliers": ["num_2"],
+    "id_like": ["row_id"],
+    "drop": ["user_token"],
+    "corr_rep": ["clusterA_1", "clusterA_2", "clusterA_3", "clusterA_4"]
+  },
+  "notes": "High cardinality + id + correlation cluster + skew + missing + outliers."
+}

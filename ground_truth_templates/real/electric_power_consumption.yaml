@@ -1,0 +1,18 @@
+dataset_name: electric_power_consumption
+expected_actions:
+  - drop_column::Date
+  - drop_column::Time
+  - impute_missing::Global_active_power
+  - impute_missing::Global_reactive_power
+  - impute_missing::Voltage
+  - impute_missing::Global_intensity
+  - impute_missing::Sub_metering_1
+  - impute_missing::Sub_metering_2
+  - impute_missing::Sub_metering_3
+  - scale_robust::Global_active_power
+  - scale_robust::Global_reactive_power
+  - scale_robust::Voltage
+  - scale_robust::Global_intensity
+  - scale_robust::Sub_metering_1
+  - scale_robust::Sub_metering_2
+  - scale_robust::Sub_metering_3

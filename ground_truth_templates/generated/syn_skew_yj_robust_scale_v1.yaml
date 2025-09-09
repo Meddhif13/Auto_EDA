@@ -1,0 +1,9 @@
+dataset_name: syn_skew_yj_robust_scale_v1
+expected_actions:
+- yeo_johnson_transform::num_0
+- yeo_johnson_transform::num_1
+- scale_robust::num_2
+provenance:
+  recipe_file: corpora\expert\recipes\skew_yj_and_robust_scale.json
+  recipe_hash: 7f7f6c568ea5e8823a7b296ba133f71d7dd15367d065121e05a25a57b464c700
+  generator: derive_ground_truth_v1

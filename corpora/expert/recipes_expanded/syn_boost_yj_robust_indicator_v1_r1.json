@@ -1,0 +1,100 @@
+{
+  "dataset_id": "syn_boost_yj_robust_indicator_v1_r1",
+  "row_count": 1500,
+  "seed": 1103,
+  "generators": [
+    {
+      "type": "numeric",
+      "n": 8,
+      "distribution": "normal"
+    },
+    {
+      "type": "skew",
+      "column": "num_0",
+      "skew_type": "lognormal",
+      "sigma": 1.3
+    },
+    {
+      "type": "skew",
+      "column": "num_1",
+      "skew_type": "lognormal",
+      "sigma": 1.2
+    },
+    {
+      "type": "skew",
+      "column": "num_2",
+      "skew_type": "lognormal",
+      "sigma": 1.5
+    },
+    {
+      "type": "skew",
+      "column": "num_3",
+      "skew_type": "lognormal",
+      "sigma": 1.1
+    },
+    {
+      "type": "outliers",
+      "column": "num_4",
+      "frac": 0.04,
+      "scale": 25
+    },
+    {
+      "type": "outliers",
+      "column": "num_5",
+      "frac": 0.03,
+      "scale": 30
+    },
+    {
+      "type": "outliers",
+      "column": "num_6",
+      "frac": 0.02,
+      "scale": 35
+    },
+    {
+      "type": "missing_block",
+      "column": "num_0",
+      "missing_frac": 0.35
+    },
+    {
+      "type": "missing_block",
+      "column": "num_1",
+      "missing_frac": 0.3
+    },
+    {
+      "type": "missing_block",
+      "column": "num_2",
+      "missing_frac": 0.28
+    },
+    {
+      "type": "missing_block",
+      "column": "num_3",
+      "missing_frac": 0.25
+    }
+  ],
+  "expected_rules": {
+    "skew_transform_yj": [
+      "num_0",
+      "num_1",
+      "num_2",
+      "num_3"
+    ],
+    "scale_robust": [
+      "num_4",
+      "num_5",
+      "num_6"
+    ],
+    "impute": [
+      "num_0",
+      "num_1",
+      "num_2",
+      "num_3"
+    ],
+    "indicator": [
+      "num_0",
+      "num_1",
+      "num_2",
+      "num_3"
+    ]
+  },
+  "notes": "Boost counts for YJ, robust scaling, impute + add_indicator via missing + skew + outliers on multiple columns."
+}

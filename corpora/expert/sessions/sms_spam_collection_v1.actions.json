@@ -1,0 +1,28 @@
+{
+  "session_id": "sms_spam_collection_v1",
+  "dataset_id": "sms_spam_collection",
+  "version": "v1",
+  "created": "2025-09-02T00:00:00Z",
+  "actions": [
+    "drop_column::Unnamed: 2",
+    "drop_column::Unnamed: 3",
+    "drop_column::Unnamed: 4",
+    "encode_binary::category"
+  ],
+  "notes": "Ordered session drops the identifier, imputes missing categorical fields, encodes all categorical variables, then scales numeric features per best practice.",
+  "yaml_hash_ref": "39a93c271d874848ee1d7ff85cd5b24bfc9d0fdb5eda68eeaa8d44e15adcb4ac",
+  "ground_truth_count": 4,
+  "session_action_count": 4,
+  "checksum_strategy": "sha256(join(actions,'\\n'))",
+  "tags": [
+    "baseline",
+    "expert",
+    "m4.5"
+  ],
+  "provenance": "human_curation_from_ground_truth_v1",
+  "constraints": {
+    "no_extra_actions": true,
+    "action_vocab_restricted": true,
+    "ordering_rule_version": "1.0"
+  }
+}

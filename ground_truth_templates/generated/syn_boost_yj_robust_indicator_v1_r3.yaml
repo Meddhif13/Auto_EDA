@@ -1,0 +1,21 @@
+dataset_name: syn_boost_yj_robust_indicator_v1_r3
+expected_actions:
+- yeo_johnson_transform::num_0
+- yeo_johnson_transform::num_1
+- yeo_johnson_transform::num_2
+- yeo_johnson_transform::num_3
+- scale_robust::num_4
+- scale_robust::num_5
+- scale_robust::num_6
+- impute_missing::num_0
+- impute_missing::num_1
+- impute_missing::num_2
+- impute_missing::num_3
+- add_indicator::num_0_missing
+- add_indicator::num_1_missing
+- add_indicator::num_2_missing
+- add_indicator::num_3_missing
+provenance:
+  recipe_file: corpora\expert\recipes_expanded\syn_boost_yj_robust_indicator_v1_r3.json
+  recipe_hash: 054cf94954232bf19464e5696c8e4a32f7ae14fc25f8f798e15a365227473741
+  generator: derive_ground_truth_v1

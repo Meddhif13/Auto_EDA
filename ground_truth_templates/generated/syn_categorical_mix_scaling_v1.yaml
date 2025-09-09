@@ -1,0 +1,14 @@
+dataset_name: syn_categorical_mix_scaling_v1
+expected_actions:
+- log_transform::num_0
+- impute_missing::num_1
+- add_indicator::num_1_missing
+- remove_outliers::num_0
+- encode_one_hot::color
+- encode_one_hot::shape
+- scale_standard::num_0
+- scale_standard::num_1
+provenance:
+  recipe_file: corpora\expert\recipes\categorical_mix_scaling.json
+  recipe_hash: 6be743dd05c6a23f152fba81f06959c6e73208acfd7a89179d818a557f4232ea
+  generator: derive_ground_truth_v1

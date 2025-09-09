@@ -1,0 +1,35 @@
+{
+  "session_id": "red_wine_quality_v1",
+  "dataset_id": "red_wine_quality",
+  "version": "v1",
+  "created": "2025-09-02T00:00:00Z",
+  "actions": [
+    "scale_standard::fixed_acidity",
+    "scale_standard::volatile_acidity",
+    "scale_standard::citric_acid",
+    "scale_standard::residual_sugar",
+    "scale_standard::chlorides",
+    "scale_standard::free_sulfur_dioxide",
+    "scale_standard::total_sulfur_dioxide",
+    "scale_standard::density",
+    "scale_standard::pH",
+    "scale_standard::sulphates",
+    "scale_standard::alcohol"
+  ],
+  "notes": "Since all features are numeric and there are no missing values or categorical variables, the expert session simply standardizes each feature for uniform scaling.",
+  "yaml_hash_ref": "7198d843f7d4ed015bec64c3df6a312d4bf743ba1931420e68da2988d21b952b",
+  "ground_truth_count": 11,
+  "session_action_count": 11,
+  "checksum_strategy": "sha256(join(actions,'\\n'))",
+  "tags": [
+    "baseline",
+    "expert",
+    "m4.5"
+  ],
+  "provenance": "human_curation_from_ground_truth_v1",
+  "constraints": {
+    "no_extra_actions": true,
+    "action_vocab_restricted": true,
+    "ordering_rule_version": "1.0"
+  }
+}

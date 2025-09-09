@@ -1,0 +1,53 @@
+{
+  "action_count": 6,
+  "actions": [
+    "drop_column::num_1",
+    "yeo_johnson_transform::num_0",
+    "remove_outliers::num_0",
+    "encode_one_hot::color",
+    "encode_one_hot::shape",
+    "scale_robust::num_0"
+  ],
+  "actions_hash": "5fcbc6eeb436a396452d0ae05a2e4b28cb425709e4c3767766d4a7ee071df484",
+  "created": "2025-09-08T19:12:08Z",
+  "dataset_id": "syn_categorical_mix_scaling_v1",
+  "ground_truth_actions": 8,
+  "ground_truth_yaml": "ground_truth_templates\\generated\\syn_categorical_mix_scaling_v1.yaml",
+  "provenance": "rule_engine_auto_capture_v1",
+  "session_id": "syn_categorical_mix_scaling_v1_auto_v1",
+  "tags": [
+    "synthetic",
+    "auto_generated"
+  ],
+  "validation": {
+    "classification": "core_unexpected",
+    "len_expected": 8,
+    "len_observed": 6,
+    "missing": [
+      "log_transform::num_0",
+      "impute_missing::num_1",
+      "add_indicator::num_1_missing",
+      "scale_standard::num_0",
+      "scale_standard::num_1"
+    ],
+    "missing_core": [
+      "log_transform::num_0",
+      "impute_missing::num_1",
+      "add_indicator::num_1_missing"
+    ],
+    "order_match": false,
+    "unexpected": [
+      "drop_column::num_1",
+      "yeo_johnson_transform::num_0",
+      "scale_robust::num_0"
+    ],
+    "unexpected_benign": [
+      "scale_robust::num_0"
+    ],
+    "unexpected_core": [
+      "drop_column::num_1",
+      "yeo_johnson_transform::num_0"
+    ]
+  },
+  "version": "auto_v1"
+}

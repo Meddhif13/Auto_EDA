@@ -1,0 +1,12 @@
+dataset_name: internet_advertisements
+expected_actions:
+  - "drop_column::Unnamed: 0"
+  - impute_missing::0
+  - impute_missing::1
+  - impute_missing::2
+  - impute_mode::3
+  - encode_binary::3
+  - encode_binary::1558
+  - scale_standard::0
+  - scale_standard::1
+  - scale_standard::2

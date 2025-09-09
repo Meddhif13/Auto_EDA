@@ -1,0 +1,34 @@
+{
+  "session_id": "internet_advertisements_v1",
+  "dataset_id": "internet_advertisements",
+  "version": "v1",
+  "created": "2025-09-02T00:00:00Z",
+  "actions": [
+    "drop_column::Unnamed: 0",
+    "impute_missing::0",
+    "impute_missing::1",
+    "impute_missing::2",
+    "impute_mode::3",
+    "encode_binary::3",
+    "encode_binary::1558",
+    "scale_standard::0",
+    "scale_standard::1",
+    "scale_standard::2"
+  ],
+  "notes": "Dropped index column, imputed missing numeric and categorical fields, encoded binary variables for the 'local' and target labels, then scaled the primary numeric features (height, width, ratio).",
+  "yaml_hash_ref": "4e80fce3f2fee513366db515d91ac082e9513c2b09504dbccb0ff72e612ca851",
+  "ground_truth_count": 10,
+  "session_action_count": 10,
+  "checksum_strategy": "sha256(join(actions,'\\n'))",
+  "tags": [
+    "baseline",
+    "expert",
+    "m4.5"
+  ],
+  "provenance": "human_curation_from_ground_truth_v1",
+  "constraints": {
+    "no_extra_actions": true,
+    "action_vocab_restricted": true,
+    "ordering_rule_version": "1.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "session_id": "demo_expert_v1",
+  "dataset_id": "demo_missing",
+  "actions": [
+    {"order":1,"action":"impute_missing","target":"col_age","params":{"strategy":"median"},"rationale":"Median robust to moderate skew and outliers.","source":"expert_notebook"},
+    {"order":2,"action":"add_indicator","target":"col_age","params":{"indicator_column":"col_age_is_missing"},"rationale":"Missingness may encode signal (survival / churn).","source":"expert_notebook"},
+    {"order":3,"action":"encode_one_hot","target":"col_city","params":{"drop_first":false},"rationale":"Low-cardinality categorical; one-hot preserves interpretability.","source":"expert_notebook"},
+    {"order":4,"action":"scale_standard","target":"col_fare","params":{},"rationale":"Standard scaling stabilizes model training for numeric feature.","source":"expert_notebook"}
+  ],
+  "hash_sha256": ""
+}

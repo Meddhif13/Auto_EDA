@@ -1,0 +1,509 @@
+{
+  "datasets": {
+    "demo_missing": {
+      "rule": {
+        "coverage": 1.0,
+        "over_fire": 0.5,
+        "tp": [
+          [
+            "drop_column",
+            "col_with_40pct_missing"
+          ]
+        ],
+        "fp": [
+          [
+            "calibration_info",
+            ""
+          ]
+        ],
+        "fn": [],
+        "fired_count": 2,
+        "expected_count": 1
+      },
+      "hybrid": {
+        "coverage": 1.0,
+        "over_fire": 0.5,
+        "tp": [
+          [
+            "drop_column",
+            "col_with_40pct_missing"
+          ]
+        ],
+        "fp": [
+          [
+            "calibration_info",
+            ""
+          ]
+        ],
+        "fn": [],
+        "fired_count": 3,
+        "expected_count": 1
+      },
+      "override_rate": 0.0,
+      "override_precision": null,
+      "net_improvement": 0.0,
+      "rule_filtered": {
+        "coverage": 1.0,
+        "over_fire": 0.0,
+        "tp": [
+          [
+            "drop_column",
+            "col_with_40pct_missing"
+          ]
+        ],
+        "fp": [],
+        "fn": [],
+        "fired_count": 1,
+        "expected_count": 1
+      },
+      "hybrid_filtered": {
+        "coverage": 1.0,
+        "over_fire": 0.0,
+        "tp": [
+          [
+            "drop_column",
+            "col_with_40pct_missing"
+          ]
+        ],
+        "fp": [],
+        "fn": [],
+        "fired_count": 1,
+        "expected_count": 1
+      },
+      "net_improvement_filtered": 0.0,
+      "run_id": "3e8e582b",
+      "bc_model": "learning/models/bc_abstain_v1_cb/model.joblib",
+      "advisory_only": false,
+      "veto_telemetry": {
+        "applied_count": 0,
+        "candidate_count": 0,
+        "reasons": {},
+        "candidate_actions": {}
+      },
+      "advisory_override_rate": 0.0,
+      "advisory_override_precision": null,
+      "advisory_breakdown": {
+        "bc": {
+          "rate": 0.0,
+          "precision": null
+        },
+        "gail": {
+          "rate": 0.0,
+          "precision": null
+        },
+        "hybrid": {
+          "rate": 0.0,
+          "precision": null
+        }
+      },
+      "advisory_per_action": {
+        "bc": {},
+        "gail": {},
+        "hybrid": {}
+      }
+    },
+    "demo_constant": {
+      "rule": {
+        "coverage": 1.0,
+        "over_fire": 0.5,
+        "tp": [
+          [
+            "drop_column",
+            "constant_col"
+          ]
+        ],
+        "fp": [
+          [
+            "calibration_info",
+            ""
+          ]
+        ],
+        "fn": [],
+        "fired_count": 2,
+        "expected_count": 1
+      },
+      "hybrid": {
+        "coverage": 1.0,
+        "over_fire": 0.5,
+        "tp": [
+          [
+            "drop_column",
+            "constant_col"
+          ]
+        ],
+        "fp": [
+          [
+            "calibration_info",
+            ""
+          ]
+        ],
+        "fn": [],
+        "fired_count": 3,
+        "expected_count": 1
+      },
+      "override_rate": 0.0,
+      "override_precision": null,
+      "net_improvement": 0.0,
+      "rule_filtered": {
+        "coverage": 1.0,
+        "over_fire": 0.0,
+        "tp": [
+          [
+            "drop_column",
+            "constant_col"
+          ]
+        ],
+        "fp": [],
+        "fn": [],
+        "fired_count": 1,
+        "expected_count": 1
+      },
+      "hybrid_filtered": {
+        "coverage": 1.0,
+        "over_fire": 0.0,
+        "tp": [
+          [
+            "drop_column",
+            "constant_col"
+          ]
+        ],
+        "fp": [],
+        "fn": [],
+        "fired_count": 1,
+        "expected_count": 1
+      },
+      "net_improvement_filtered": 0.0,
+      "run_id": "5e9492dd",
+      "bc_model": "learning/models/bc_abstain_v1_cb/model.joblib",
+      "advisory_only": false,
+      "veto_telemetry": {
+        "applied_count": 0,
+        "candidate_count": 0,
+        "reasons": {},
+        "candidate_actions": {}
+      },
+      "advisory_override_rate": 0.0,
+      "advisory_override_precision": null,
+      "advisory_breakdown": {
+        "bc": {
+          "rate": 0.0,
+          "precision": null
+        },
+        "gail": {
+          "rate": 0.0,
+          "precision": null
+        },
+        "hybrid": {
+          "rate": 0.0,
+          "precision": null
+        }
+      },
+      "advisory_per_action": {
+        "bc": {},
+        "gail": {},
+        "hybrid": {}
+      }
+    },
+    "demo_corr": {
+      "rule": {
+        "coverage": 1.0,
+        "over_fire": 0.16666666666666666,
+        "tp": [
+          [
+            "drop_column",
+            "y"
+          ],
+          [
+            "remove_outliers",
+            "x"
+          ],
+          [
+            "remove_outliers",
+            "y"
+          ],
+          [
+            "scale_standard",
+            "x"
+          ],
+          [
+            "scale_standard",
+            "y"
+          ]
+        ],
+        "fp": [
+          [
+            "calibration_info",
+            ""
+          ]
+        ],
+        "fn": [],
+        "fired_count": 6,
+        "expected_count": 5
+      },
+      "hybrid": {
+        "coverage": 1.0,
+        "over_fire": 0.16666666666666666,
+        "tp": [
+          [
+            "drop_column",
+            "y"
+          ],
+          [
+            "remove_outliers",
+            "x"
+          ],
+          [
+            "remove_outliers",
+            "y"
+          ],
+          [
+            "scale_standard",
+            "x"
+          ],
+          [
+            "scale_standard",
+            "y"
+          ]
+        ],
+        "fp": [
+          [
+            "calibration_info",
+            ""
+          ]
+        ],
+        "fn": [],
+        "fired_count": 7,
+        "expected_count": 5
+      },
+      "override_rate": 0.0,
+      "override_precision": null,
+      "net_improvement": 0.0,
+      "rule_filtered": {
+        "coverage": 1.0,
+        "over_fire": 0.0,
+        "tp": [
+          [
+            "drop_column",
+            "y"
+          ],
+          [
+            "remove_outliers",
+            "x"
+          ],
+          [
+            "remove_outliers",
+            "y"
+          ],
+          [
+            "scale_standard",
+            "x"
+          ],
+          [
+            "scale_standard",
+            "y"
+          ]
+        ],
+        "fp": [],
+        "fn": [],
+        "fired_count": 5,
+        "expected_count": 5
+      },
+      "hybrid_filtered": {
+        "coverage": 1.0,
+        "over_fire": 0.0,
+        "tp": [
+          [
+            "drop_column",
+            "y"
+          ],
+          [
+            "remove_outliers",
+            "x"
+          ],
+          [
+            "remove_outliers",
+            "y"
+          ],
+          [
+            "scale_standard",
+            "x"
+          ],
+          [
+            "scale_standard",
+            "y"
+          ]
+        ],
+        "fp": [],
+        "fn": [],
+        "fired_count": 5,
+        "expected_count": 5
+      },
+      "net_improvement_filtered": 0.0,
+      "run_id": "e56a208f",
+      "bc_model": "learning/models/bc_abstain_v1_cb/model.joblib",
+      "advisory_only": false,
+      "veto_telemetry": {
+        "applied_count": 0,
+        "candidate_count": 0,
+        "reasons": {},
+        "candidate_actions": {}
+      },
+      "advisory_override_rate": 0.0,
+      "advisory_override_precision": null,
+      "advisory_breakdown": {
+        "bc": {
+          "rate": 0.0,
+          "precision": null
+        },
+        "gail": {
+          "rate": 0.0,
+          "precision": null
+        },
+        "hybrid": {
+          "rate": 0.0,
+          "precision": null
+        }
+      },
+      "advisory_per_action": {
+        "bc": {},
+        "gail": {},
+        "hybrid": {}
+      }
+    },
+    "demo_skew": {
+      "rule": {
+        "coverage": 1.0,
+        "over_fire": 0.25,
+        "tp": [
+          [
+            "remove_outliers",
+            "skewed_col"
+          ],
+          [
+            "scale_standard",
+            "skewed_col"
+          ],
+          [
+            "log_transform",
+            "skewed_col"
+          ]
+        ],
+        "fp": [
+          [
+            "calibration_info",
+            ""
+          ]
+        ],
+        "fn": [],
+        "fired_count": 4,
+        "expected_count": 3
+      },
+      "hybrid": {
+        "coverage": 1.0,
+        "over_fire": 0.25,
+        "tp": [
+          [
+            "remove_outliers",
+            "skewed_col"
+          ],
+          [
+            "scale_standard",
+            "skewed_col"
+          ],
+          [
+            "log_transform",
+            "skewed_col"
+          ]
+        ],
+        "fp": [
+          [
+            "calibration_info",
+            ""
+          ]
+        ],
+        "fn": [],
+        "fired_count": 5,
+        "expected_count": 3
+      },
+      "override_rate": 0.0,
+      "override_precision": null,
+      "net_improvement": 0.0,
+      "rule_filtered": {
+        "coverage": 1.0,
+        "over_fire": 0.0,
+        "tp": [
+          [
+            "remove_outliers",
+            "skewed_col"
+          ],
+          [
+            "scale_standard",
+            "skewed_col"
+          ],
+          [
+            "log_transform",
+            "skewed_col"
+          ]
+        ],
+        "fp": [],
+        "fn": [],
+        "fired_count": 3,
+        "expected_count": 3
+      },
+      "hybrid_filtered": {
+        "coverage": 1.0,
+        "over_fire": 0.0,
+        "tp": [
+          [
+            "remove_outliers",
+            "skewed_col"
+          ],
+          [
+            "scale_standard",
+            "skewed_col"
+          ],
+          [
+            "log_transform",
+            "skewed_col"
+          ]
+        ],
+        "fp": [],
+        "fn": [],
+        "fired_count": 3,
+        "expected_count": 3
+      },
+      "net_improvement_filtered": 0.0,
+      "run_id": "df91a9d7",
+      "bc_model": "learning/models/bc_abstain_v1_cb/model.joblib",
+      "advisory_only": false,
+      "veto_telemetry": {
+        "applied_count": 0,
+        "candidate_count": 0,
+        "reasons": {},
+        "candidate_actions": {}
+      },
+      "advisory_override_rate": 0.0,
+      "advisory_override_precision": null,
+      "advisory_breakdown": {
+        "bc": {
+          "rate": 0.0,
+          "precision": null
+        },
+        "gail": {
+          "rate": 0.0,
+          "precision": null
+        },
+        "hybrid": {
+          "rate": 0.0,
+          "precision": null
+        }
+      },
+      "advisory_per_action": {
+        "bc": {},
+        "gail": {},
+        "hybrid": {}
+      }
+    }
+  },
+  "avg_net_improvement": 0.0
+}

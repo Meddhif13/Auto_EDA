@@ -1,0 +1,158 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+  # No need for env default; will rely on step output
+      - name: Install dependencies
+        run: |
+          pip install pandas numpy scikit-learn PyYAML skrub==0.5.3
+          pip install pytest
+          sudo apt-get update && sudo apt-get install -y jq
+      - name: Run unit tests
+        run: pytest -q
+      - name: Verify model registry
+        run: python scripts/verify_model_registry.py || true
+      - name: Generate synthetic datasets
+        run: |
+          python research/synth_missing.py --output stress_data/demo_missing.csv
+          python research/synth_constant.py --output stress_data/demo_constant.csv
+          python research/synth_skew.py --output stress_data/demo_skew.csv
+          python research/synth_corr.py --output stress_data/demo_corr.csv
+      - name: Run pipeline and validate
+        run: |
+          python research/run_pipeline.py stress_data/demo_missing.csv
+          python research/run_pipeline.py stress_data/demo_constant.csv
+          python research/run_pipeline.py stress_data/demo_skew.csv
+          python research/run_pipeline.py stress_data/demo_corr.csv
+          python research/run_pipeline.py stress_data/real/titanic.csv
+          python research/run_pipeline.py stress_data/real/ames.csv
+          python research/run_pipeline.py stress_data/real/telco.csv
+          mkdir -p metrics
+          python research/validate_actions.py logs/*demo_missing*.json ground_truth_templates/example.yaml --output metrics/missing.json
+          python research/validate_actions.py logs/*demo_constant*.json ground_truth_templates/demo_constant.yaml --output metrics/constant.json
+          python research/validate_actions.py logs/*demo_skew*.json ground_truth_templates/demo_skew.yaml --output metrics/skew.json
+          python research/validate_actions.py logs/*demo_corr*.json ground_truth_templates/demo_corr.yaml --output metrics/corr.json
+          python research/validate_actions.py logs/*titanic*.json ground_truth_templates/real/titanic.yaml --output metrics/titanic.json
+          python research/validate_actions.py logs/*ames*.json ground_truth_templates/real/ames.yaml --output metrics/ames.json
+          python research/validate_actions.py logs/*telco*.json ground_truth_templates/real/telco.yaml --output metrics/telco.json
+      - name: Check metrics thresholds
+        run: |
+          python - <<'EOF'
+          import json, glob, sys
+          for path in glob.glob('metrics/*.json'):
+              with open(path) as f:
+                  m = json.load(f)
+              if m['coverage'] < 0.7 or m['over_fire'] > 0.2:
+                  print(f"Metric failure in {path}: coverage={m['coverage']} over_fire={m['over_fire']}")
+                  sys.exit(1)
+          EOF
+      - name: Upload metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: metrics
+          path: metrics
+      - name: Build BC training dataset
+        run: |
+          python learning/dataset.py --logs "logs/*titanic*.json" --output learning/ci_data
+      - name: Train governance candidate model
+        run: |
+          python learning/model.py --train learning/ci_data/train.csv --val learning/ci_data/val.csv \
+            --model-out learning/models/ci_bc.pkl --metrics-out learning/models/ci_bc.metrics.json \
+            --config config/eda_rules.yaml --sidecar-out learning/models/ci_bc.sidecar.json
+      - name: Validate sidecar
+        run: |
+          python scripts/validate_sidecar.py --sidecar learning/models/ci_bc.sidecar.json
+      - name: Evaluate candidate
+        id: eval
+        run: |
+          set +e
+          ACTIVE_SC=""
+          if [ -f metadata/active_model.json ]; then
+            ACTIVE_SC=$(jq -r '.sidecar_path // empty' metadata/active_model.json || true)
+            if [ -n "$ACTIVE_SC" ] && [ ! -f "$ACTIVE_SC" ]; then
+              echo "Pointer sidecar path not found, skipping baseline: $ACTIVE_SC" >&2
+              ACTIVE_SC=""
+            fi
+          fi
+          python scripts/evaluate_model.py --model-path learning/models/ci_bc.pkl \
+            --sidecar learning/models/ci_bc.sidecar.json --eval-csv learning/ci_data/val.csv \
+            --output-json reports/ci_eval.json ${ACTIVE_SC:+--active-sidecar $ACTIVE_SC}
+          RC=$?
+          echo "Evaluation exit code: $RC"
+          echo "eval_exit=$RC" >> $GITHUB_OUTPUT
+      - name: Register & Activate (if passed)
+        if: ${{ steps.eval.outputs.eval_exit == '0' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        run: |
+          python scripts/register_model.py --model-path learning/models/ci_bc.pkl \
+            --metrics-path learning/models/ci_bc.metrics.json --config config/eda_rules.yaml \
+            --sidecar learning/models/ci_bc.sidecar.json --notes "CI auto-activation" --activate || true
+      - name: Fail on governance regression
+        if: ${{ steps.eval.outputs.eval_exit != '0' }}
+        run: |
+          echo "Governance gating prevented activation (exit ${{ steps.eval.outputs.eval_exit }})" >&2
+          exit 1
+      - name: Upload governance artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: governance
+          path: |
+            learning/models/ci_bc.pkl
+            learning/models/ci_bc.metrics.json
+            learning/models/ci_bc.sidecar.json
+            reports/ci_eval.json
+            metadata/model_registry.json
+            metadata/active_model.json
+  # TODO: Add a matrix job (e.g., simulate_regression) invoking evaluate_model with --simulate-noise to assert gating (expected failure path)
+  governance_regression_sim:
+    name: Governance Regression Simulation
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install minimal deps
+        run: |
+          pip install pandas numpy scikit-learn PyYAML skrub==0.5.3 pytest
+      - name: Build dataset & train model
+        run: |
+          python learning/dataset.py --logs "logs/*titanic*.json" --output learning/ci_data
+          python learning/model.py --train learning/ci_data/train.csv --val learning/ci_data/val.csv \
+            --model-out learning/models/reg_sim.pkl --metrics-out learning/models/reg_sim.metrics.json \
+            --config config/eda_rules.yaml --sidecar-out learning/models/reg_sim.sidecar.json
+      - name: Simulate regression (expect exit 2)
+        run: |
+          set +e
+          python scripts/evaluate_model.py --model-path learning/models/reg_sim.pkl \
+            --sidecar learning/models/reg_sim.sidecar.json --eval-csv learning/ci_data/val.csv \
+            --output-json reports/reg_sim_eval.json --active-sidecar learning/models/reg_sim.sidecar.json \
+            --tolerance-drop 0.0 --simulate-noise
+          RC=$?
+          echo "Simulated evaluation exit code: $RC"
+          if [ "$RC" -ne 2 ]; then
+            echo "Expected regression exit code 2, got $RC" >&2
+            exit 1
+          fi
+          echo "Regression gating behaved as expected (exit 2)."
+      - name: Upload simulated regression artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: governance-regression-sim
+          path: |
+            learning/models/reg_sim.pkl
+            learning/models/reg_sim.metrics.json
+            learning/models/reg_sim.sidecar.json
+            reports/reg_sim_eval.json
